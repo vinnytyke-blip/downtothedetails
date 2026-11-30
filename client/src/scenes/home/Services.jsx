@@ -1,224 +1,311 @@
-import { Box, Typography, Button, ButtonGroup, ToggleButtonGroup, ToggleButton } from "@mui/material";
+
+import {
+  Box,
+  Typography,
+  Button,
+  ButtonGroup,
+} from "@mui/material";
 import { useState } from "react";
-import useMediaQuery from "@mui/material/useMediaQuery";
-import { interiorServices, exteriorServices, interiorServicesTwo, exteriorServicesTwo } from "../../assets";
-import { checked, greenCheck } from "../../assets";
-import MotorcycleServices from "./MotorcycleServices";
+import { Link } from "react-router-dom";
+import {
+  interiorServices,
+  exteriorServices,
+  interiorServicesTwo,
+  exteriorServicesTwo,
+  checked,
+  greenCheck,
+} from "../../assets";
 
 const Services = () => {
-  const [selectedButton, setSelectedButton] = useState("Gold");
-  const [alignment, setAlignment] = useState("car"); // "web" represents Motorcycle
-  const breakPoint = useMediaQuery("(min-width:600px)");
+  const [selectedButton, setSelectedButton] =
+    useState("Gold");
+
   const buttons = ["Gold", "Silver", "Bronze"];
-  const normalSize = "16px";
-  const selectedSize = "20px";
-
-  const handleClick = (label) => {
-    setSelectedButton(label);
-  };
-
-  const handleChange = (event, newAlignment) => {
-    if (newAlignment !== null) {
-      setAlignment(newAlignment);
-    }
-  };
 
   return (
-    <div id="services">
-      <Box width="100%" margin="50px auto" bgcolor="white" paddingTop='50px'>
-        <Box display="flex" alignItems="center" justifyContent="center" paddingTop="20px">
-          <Typography variant="h2" textAlign="center" letterSpacing="3px">
-            SERVICE PACKAGES
-          </Typography>
+    <Box
+      id="services"
+      sx={{
+        backgroundColor: "#fff",
+        py: { xs: 5, md: 8 },
+      }}
+    >
+      {/* Service introduction */}
+      <Box sx={{ textAlign: "center", px: 3, mb: 5 }}>
+        <Typography
+          component="h2"
+          sx={{
+            fontSize: { xs: "30px", md: "42px" },
+            fontWeight: 700,
+            letterSpacing: "2px",
+          }}
+        >
+          OUR SERVICES
+        </Typography>
+
+        <Typography
+          sx={{
+            color: "#666",
+            mt: 2,
+            lineHeight: 1.8,
+          }}
+        >
+          Professional mobile detailing at your location.
+        </Typography>
+      </Box>
+
+      {/* Motorcycle detailing */}
+      <Box
+        sx={{
+          backgroundColor: "#111",
+          color: "#fff",
+          textAlign: "center",
+          py: { xs: 6, md: 8 },
+          px: 3,
+        }}
+      >
+        <Typography
+          sx={{
+            fontSize: "12px",
+            letterSpacing: "3px",
+            mb: 2,
+          }}
+        >
+          OUR SPECIALTY
+        </Typography>
+
+        <Typography
+          component="h2"
+          sx={{
+            fontSize: { xs: "30px", md: "44px" },
+            fontWeight: 700,
+            mb: 3,
+          }}
+        >
+          Motorcycle Detailing
+        </Typography>
+
+        <Typography
+          sx={{
+            maxWidth: "650px",
+            mx: "auto",
+            lineHeight: 1.8,
+            mb: 3,
+          }}
+        >
+          Specialized Harley-Davidson detailing with
+          meticulous preparation, comprehensive cleaning
+          and attention to every detail. Your motorcycle
+          deserves more than a wash.
+        </Typography>
+
+        <Typography
+          sx={{
+            fontSize: "15px",
+            letterSpacing: "1px",
+            mb: 4,
+          }}
+        >
+          SIGNATURE DETAILS STARTING AT $249
+        </Typography>
+
+        <Button
+          component={Link}
+          to="/motorcycle-detailing"
+          sx={{
+            backgroundColor: "#fff",
+            color: "#111",
+            borderRadius: 0,
+            px: 4,
+            py: 2,
+            fontWeight: 700,
+            letterSpacing: "1px",
+            "&:hover": {
+              backgroundColor: "#ddd",
+            },
+          }}
+        >
+          Explore Motorcycle Detailing
+        </Button>
+      </Box>
+
+      {/* Existing automotive services */}
+      <Box
+        id="automotive-detailing"
+        sx={{
+          maxWidth: "1200px",
+          mx: "auto",
+          px: { xs: 2, md: 4 },
+          pt: 7,
+        }}
+      >
+        <Typography
+          component="h2"
+          sx={{
+            textAlign: "center",
+            fontSize: { xs: "28px", md: "38px" },
+            fontWeight: 700,
+            mb: 2,
+          }}
+        >
+          Automotive Detailing
+        </Typography>
+
+        <Typography
+          sx={{
+            textAlign: "center",
+            color: "#666",
+            mb: 4,
+          }}
+        >
+          Professional detailing for cars, SUVs and trucks.
+        </Typography>
+
+        <Box
+          display="flex"
+          justifyContent="center"
+          mb={3}
+        >
+          <ButtonGroup variant="text">
+            {buttons.map((label) => (
+              <Button
+                key={label}
+                onClick={() => setSelectedButton(label)}
+                sx={{
+                  color: "#111",
+                  fontWeight:
+                    selectedButton === label ? 700 : 400,
+                  fontSize:
+                    selectedButton === label
+                      ? "20px"
+                      : "16px",
+                }}
+              >
+                {label}
+              </Button>
+            ))}
+          </ButtonGroup>
         </Box>
 
-        {/* ToggleButtonGroup for Motorcycle and Car */}
-        <Box display="flex" alignItems="center" justifyContent="center" paddingY="30px">
-          <ToggleButtonGroup
-            color="primary"
-            value={alignment}
-            exclusive
-            onChange={handleChange}
-            aria-label="Service Type"
-          >
-            <ToggleButton value="car">Car</ToggleButton>
-            <ToggleButton value="moto">Motorcycle</ToggleButton>
-          </ToggleButtonGroup>
-        </Box>
+        <Box
+          sx={{
+            border: "1px solid #ccc",
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "1fr",
+              md: "1fr 1fr",
+            },
+            gap: 4,
+            p: { xs: 3, md: 5 },
+          }}
+        >
+          {[
+            {
+              title: "INTERIOR",
+              allServices: interiorServicesTwo,
+              categories: interiorServices,
+            },
+            {
+              title: "EXTERIOR",
+              allServices: exteriorServicesTwo,
+              categories: exteriorServices,
+            },
+          ].map((section) => (
+            <Box key={section.title}>
+              <Typography
+                sx={{
+                  fontWeight: 600,
+                  letterSpacing: "2px",
+                  borderBottom: "1px solid #ccc",
+                  pb: 2,
+                  mb: 3,
+                }}
+              >
+                {section.title}
+              </Typography>
 
-        {alignment === "moto" ? (
-          // Render MotorcycleServices when alignment is "web"
-          <MotorcycleServices selectedButton={selectedButton} />
-        ) : (
-          // Render Car services when alignment is "ios"
-          <>
-            <Box display="flex" alignItems="center" justifyContent="center">
-              <ButtonGroup variant="text" aria-label="text button group">
-                {buttons.map((label, index) => (
-                  <Button
+              {section.allServices.map((service, index) => {
+                const categoryServices =
+                  section.categories[
+                    selectedButton.toLowerCase()
+                  ];
+
+                const isHighlighted =
+                  categoryServices.some(
+                    (item) => item.name === service.name
+                  );
+
+                return (
+                  <Box
                     key={index}
-                    onClick={() => handleClick(label)}
-                    style={{
-                      fontWeight: selectedButton === label ? "bold" : "normal",
-                      fontSize: selectedButton === label ? selectedSize : normalSize,
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 1,
+                      mb: 2,
+                      fontWeight: isHighlighted ? 600 : 400,
+                      fontSize: "15px",
                     }}
                   >
-                    {label}
-                  </Button>
-                ))}
-              </ButtonGroup>
-            </Box>
-
-            <Box
-              border="2px solid black"
-              margin="20px 30px"
-              display="flex"
-              flexDirection={{ xs: "column", sm: "row" }}
-              justifyContent={{ xs: "center", sm: "space-between" }}
-              alignItems={{ xs: "center", sm: "flex-start" }}
-            >
-              {/* Interior Services */}
-              <Box
-                display="flex"
-                flexDirection="column"
-                width={breakPoint ? "50%" : "80%"}
-                paddingLeft="5%"
-                margin="15px auto"
-              >
-                <Box
-                  width="50%"
-                  borderBottom="2px solid grey"
-                  marginBottom="20px"
-                  justifyContent="center"
-                  display="flex"
-                >
-                  <Typography
-                    fontFamily="Montserrat, sans-serif"
-                    fontWeight="200"
-                    letterSpacing="2px"
-                  >
-                    INTERIOR
-                  </Typography>
-                </Box>
-                {interiorServicesTwo.map((service, index) => {
-                  const categoryServices = interiorServices[selectedButton.toLowerCase()];
-                  const isHighlighted = categoryServices.some(
-                    (categoryService) => categoryService.name === service.name
-                  );
-                  return (
-                    <div
-                      key={index}
+                    <img
+                      src={
+                        isHighlighted ? greenCheck : checked
+                      }
+                      alt={
+                        isHighlighted
+                          ? "Included"
+                          : "Not included"
+                      }
                       style={{
-                        display: "flex",
-                        alignItems: "center",
-                        margin: "5px 0",
-                        fontWeight: isHighlighted ? "bold" : "normal",
-                        fontSize: isHighlighted ? "18px" : "16px",
+                        width: "16px",
+                        height: "16px",
+                        flexShrink: 0,
                       }}
-                    >
-                      <img
-                        src={isHighlighted ? greenCheck : checked}
-                        alt={`Checked icon for ${service.name}`}
-                        style={{
-                          flexShrink: 0,
-                          marginRight: "5px",
-                          width: isHighlighted ? "17px" : "15px",
-                          height: isHighlighted ? "17px" : "15px",
-                        }}
-                      />
-                      <span style={{ lineHeight: 2 }}>{service.name}</span>
-                    </div>
-                  );
-                })}
-              </Box>
+                    />
 
-              {/* Exterior Services */}
-              <Box
-                display="flex"
-                flexDirection="column"
-                width={breakPoint ? "50%" : "80%"}
-                paddingLeft="5%"
-                margin="15px auto"
-              >
-                <Box
-                  width="50%"
-                  borderBottom="2px solid grey"
-                  marginBottom="20px"
-                  justifyContent="center"
-                  display="flex"
-                >
-                  <Typography
-                    fontFamily="Montserrat, sans-serif"
-                    fontWeight="200"
-                    letterSpacing="2px"
-                  >
-                    EXTERIOR
-                  </Typography>
-                </Box>
-                {exteriorServicesTwo.map((service, index) => {
-                  const categoryServices = exteriorServices[selectedButton.toLowerCase()];
-                  const isHighlighted = categoryServices.some(
-                    (categoryService) => categoryService.name === service.name
-                  );
-                  return (
-                    <div
-                      key={index}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        margin: "5px 0",
-                        fontWeight: isHighlighted ? "bold" : "normal",
-                        fontSize: isHighlighted ? "18px" : "16px",
-                      }}
-                    >
-                      <img
-                        src={isHighlighted ? greenCheck : checked}
-                        alt={`Checked icon for ${service.name}`}
-                        style={{
-                          flexShrink: 0,
-                          marginRight: "5px",
-                          width: isHighlighted ? "17px" : "15px",
-                          height: isHighlighted ? "17px" : "15px",
-                        }}
-                      />
-                      <span style={{ lineHeight: 2 }}>{service.name}</span>
-                    </div>
-                  );
-                })}
-              </Box>
+                    <span>{service.name}</span>
+                  </Box>
+                );
+              })}
             </Box>
-          </>
-        )}
-
-        <Box
-          display="flex"
-          flexDirection="column"
-          justifyContent="center"
-          alignItems="center"
-        >
-          <Typography fontStyle="italic">
-            Disclaimer: Excessive pet hair may result in a $50 upcharge.
-          </Typography>
+          ))}
         </Box>
-        <Box
-          display="flex"
-          alignItems="center"
-          justifyContent="center"
-          margin="20px auto"
+
+        <Typography
+          sx={{
+            textAlign: "center",
+            fontStyle: "italic",
+            fontSize: "13px",
+            color: "#666",
+            mt: 3,
+          }}
         >
-          <a
-            href="https://calendly.com/down2the_detail/estimate?month=2023-07"
+          Excessive pet hair may result in a $50 upcharge.
+        </Typography>
+
+        <Box sx={{ textAlign: "center", mt: 4 }}>
+          <Button
+            href="https://calendly.com/down2the_detail/estimate"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ textDecoration: "none", color: "inherit" }}
+            sx={{
+              backgroundColor: "#111",
+              color: "#fff",
+              borderRadius: 0,
+              px: 4,
+              py: 2,
+              fontWeight: 700,
+              letterSpacing: "1px",
+              "&:hover": {
+                backgroundColor: "#333",
+              },
+            }}
           >
-            <Button variant="outlined" sx={{ fontWeight: "bolder" }}>
-              SCHEDULE AN APPOINTMENT
-            </Button>
-          </a>
+            Schedule Automotive Detail
+          </Button>
         </Box>
       </Box>
-    </div>
+    </Box>
   );
 };
 
