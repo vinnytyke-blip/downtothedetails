@@ -16,17 +16,6 @@ export const heroTextureImports = importAll(
 
 const featuredPhotos = [
   { src: require("../../assets/herophotos/IMG_7868.jpeg"), alt: "Detailed black Harley-Davidson tank and engine" },
-  { src: require("../../assets/herophotos/harley pic 3 for website.webp"), alt: "Red motorcycle with polished chrome" },
-  { src: require("../../assets/herophotos/harley pic 11 for website.webp"), alt: "Custom turquoise motorcycle" },
-  { src: require("../../assets/herophotos/harley pic 5 for website.webp"), alt: "Custom painted motorcycle tank and engine" },
-  { src: require("../../assets/herophotos/harley pic 1 for website.webp"), alt: "Harley-Davidson detailing portfolio" },
-  { src: require("../../assets/herophotos/harley pic 2 for website.webp"), alt: "Harley-Davidson detailing portfolio" },
-  { src: require("../../assets/herophotos/harley pic 4 for website.webp"), alt: "Harley-Davidson detailing portfolio" },
-  { src: require("../../assets/herophotos/harley pic 6 for website.webp"), alt: "Harley-Davidson detailing portfolio" },
-  { src: require("../../assets/herophotos/harley pic 7 for website.webp"), alt: "Harley-Davidson detailing portfolio" },
-  { src: require("../../assets/herophotos/harley pic 8 for website.webp"), alt: "Harley-Davidson detailing portfolio" },
-  { src: require("../../assets/herophotos/harley pic 9 for website.webp"), alt: "Harley-Davidson detailing portfolio" },
-  { src: require("../../assets/herophotos/harley pic 10 for website.webp"), alt: "Harley-Davidson detailing portfolio" },
   { src: require("../../assets/herophotos/IMG_7762.jpeg"), alt: "Harley-Davidson engine and tank detail" }
 ];
 
