@@ -15,8 +15,9 @@ export const heroTextureImports = importAll(
 );
 
 const featuredPhotos = [
-  { src: require("../../assets/herophotos/IMG_7868.jpeg"), alt: "Detailed black Harley-Davidson tank and engine" },
-  { src: require("../../assets/herophotos/IMG_7762.jpeg"), alt: "Harley-Davidson engine and tank detail" }
+  { src: require("../../assets/herophotos/harley-before-after.webp"), alt: "Harley-Davidson before and after detailing" },
+  { src: require("../../assets/herophotos/harley-red-chrome.webp"), alt: "Detailed red Harley-Davidson with polished chrome" },
+  { src: require("../../assets/herophotos/harley-foam-wash.webp"), alt: "Harley-Davidson professional foam wash" }
 ];
 
 const renderArrow = (direction) => (onClick, hasArrow, label) => hasArrow && (
