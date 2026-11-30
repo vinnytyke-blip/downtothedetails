@@ -5,16 +5,6 @@ import { images } from "../../assets";
 const harleyPhotos = [
     require("../../assets/herophotos/IMG_7868.jpeg"),
     require("../../assets/herophotos/IMG_7762.jpeg"),
-    require("../../assets/herophotos/harley pic 1 for website.webp"),
-    require("../../assets/herophotos/harley pic 2 for website.webp"),
-    require("../../assets/herophotos/harley pic 3 for website.webp"),
-    require("../../assets/herophotos/harley pic 4 for website.webp"),
-    require("../../assets/herophotos/harley pic 5 for website.webp"),
-    require("../../assets/herophotos/harley pic 6 for website.webp"),
-    require("../../assets/herophotos/harley pic 7 for website.webp"),
-    require("../../assets/herophotos/harley pic 8 for website.webp"),
-    require("../../assets/herophotos/harley pic 10 for website.webp"),
-    require("../../assets/herophotos/harley pic 11 for website.webp")
 ];
 const galleryPhotos = [...new Set([...harleyPhotos, ...images])];
 
