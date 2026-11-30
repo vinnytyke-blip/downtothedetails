@@ -21,6 +21,20 @@ const featuredPhotos = [
   { src: require("../../assets/herophotos/harley pic 5 for website.webp"), alt: "Custom painted motorcycle tank and engine" }
 ];
 
+const renderArrow = (direction) => (onClick, hasArrow, label) => hasArrow && (
+  <Box component="button" type="button" onClick={onClick} aria-label={label}
+    sx={{ position: "absolute", zIndex: 3, top: "50%", transform: "translateY(-50%)",
+      [direction]: 16, width: "48px", height: "48px", borderRadius: "50%",
+      border: "1px solid rgba(255,255,255,.65)", bgcolor: "rgba(0,0,0,.65)",
+      color: "#fff", display: "grid", placeItems: "center", cursor: "pointer",
+      "&:hover": { bgcolor: "rgba(0,0,0,.9)" },
+      "&:focus-visible": { outline: "3px solid white", outlineOffset: 3 } }}>
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d={direction === "left" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  </Box>
+);
+
 const MainCarousel = () => (
   <Box id="top" component="section" sx={{
     display: "grid", gridTemplateColumns: { xs: "1fr", md: "46% 54%" },
@@ -59,7 +73,7 @@ const MainCarousel = () => (
       </Box>
     </Box>
     <Box sx={{ display: { xs: "none", md: "block" }, minWidth: 0, overflow: "hidden" }}>
-      <Carousel infiniteLoop showThumbs={false} showIndicators={false} showStatus={false} autoPlay interval={6000}>
+      <Carousel infiniteLoop showThumbs={false} showIndicators={true} showStatus={false} autoPlay interval={6000} renderArrowPrev={renderArrow("left")} renderArrowNext={renderArrow("right")}>
         {featuredPhotos.map((photo, index) => (
           <Box key={index} sx={{ height: "calc(100vh - 80px)", minHeight: 520 }}>
             <img src={photo.src} alt={photo.alt} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
