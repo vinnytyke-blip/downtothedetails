@@ -13,7 +13,6 @@ const harleyPhotos = [
     require("../../assets/herophotos/harley pic 6 for website.webp"),
     require("../../assets/herophotos/harley pic 7 for website.webp"),
     require("../../assets/herophotos/harley pic 8 for website.webp"),
-    require("../../assets/herophotos/harley pic 9 for website.webp"),
     require("../../assets/herophotos/harley pic 10 for website.webp"),
     require("../../assets/herophotos/harley pic 11 for website.webp")
 ];

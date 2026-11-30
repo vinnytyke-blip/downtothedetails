@@ -18,7 +18,16 @@ const featuredPhotos = [
   { src: require("../../assets/herophotos/IMG_7868.jpeg"), alt: "Detailed black Harley-Davidson tank and engine" },
   { src: require("../../assets/herophotos/harley pic 3 for website.webp"), alt: "Red motorcycle with polished chrome" },
   { src: require("../../assets/herophotos/harley pic 11 for website.webp"), alt: "Custom turquoise motorcycle" },
-  { src: require("../../assets/herophotos/harley pic 5 for website.webp"), alt: "Custom painted motorcycle tank and engine" }
+  { src: require("../../assets/herophotos/harley pic 5 for website.webp"), alt: "Custom painted motorcycle tank and engine" },
+  { src: require("../../assets/herophotos/harley pic 1 for website.webp"), alt: "Harley-Davidson detailing portfolio" },
+  { src: require("../../assets/herophotos/harley pic 2 for website.webp"), alt: "Harley-Davidson detailing portfolio" },
+  { src: require("../../assets/herophotos/harley pic 4 for website.webp"), alt: "Harley-Davidson detailing portfolio" },
+  { src: require("../../assets/herophotos/harley pic 6 for website.webp"), alt: "Harley-Davidson detailing portfolio" },
+  { src: require("../../assets/herophotos/harley pic 7 for website.webp"), alt: "Harley-Davidson detailing portfolio" },
+  { src: require("../../assets/herophotos/harley pic 8 for website.webp"), alt: "Harley-Davidson detailing portfolio" },
+  { src: require("../../assets/herophotos/harley pic 9 for website.webp"), alt: "Harley-Davidson detailing portfolio" },
+  { src: require("../../assets/herophotos/harley pic 10 for website.webp"), alt: "Harley-Davidson detailing portfolio" },
+  { src: require("../../assets/herophotos/IMG_7762.jpeg"), alt: "Harley-Davidson engine and tank detail" }
 ];
 
 const renderArrow = (direction) => (onClick, hasArrow, label) => hasArrow && (
@@ -72,17 +81,14 @@ const MainCarousel = () => (
         <a href="https://www.tiktok.com/@down2detail602?_t=ZT-8sKM2PkNRLa&_r=1" target="_blank" rel="noopener noreferrer"><img src={tiktok} alt="TikTok" width="28" height="28" /></a>
       </Box>
     </Box>
-    <Box sx={{ display: { xs: "none", md: "block" }, minWidth: 0, overflow: "hidden" }}>
+    <Box sx={{ minWidth: 0, overflow: "hidden" }}>
       <Carousel infiniteLoop showThumbs={false} showIndicators={true} showStatus={false} autoPlay interval={6000} renderArrowPrev={renderArrow("left")} renderArrowNext={renderArrow("right")}>
         {featuredPhotos.map((photo, index) => (
-          <Box key={index} sx={{ height: "calc(100vh - 80px)", minHeight: 520 }}>
+          <Box key={index} sx={{ height: { xs: 300, sm: 420, md: "calc(100vh - 80px)" }, minHeight: { xs: 0, md: 520 } }}>
             <img src={photo.src} alt={photo.alt} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
           </Box>
         ))}
       </Carousel>
-    </Box>
-    <Box sx={{ display: { xs: "block", md: "none" }, height: { xs: 250, sm: 350 }, overflow: "hidden" }}>
-      <img src={featuredPhotos[0].src} alt={featuredPhotos[0].alt} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
     </Box>
   </Box>
 );
