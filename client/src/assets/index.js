@@ -54,10 +54,6 @@ const navLinks = [
         title: "SERVICES",
     },
     {
-        id: 'membership',
-        title: 'MEMBERSHIP',
-    },
-    {
         id: "about",
         title: "ABOUT US",
     },
