@@ -2,7 +2,7 @@ import React from "react";
 import { Box, Button, Typography } from "@mui/material";
 import { Carousel } from "react-responsive-carousel";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
-import { heroTwo, instaphoto, tiktok } from "../../assets";
+import { instaphoto, tiktok } from "../../assets";
 
 const importAll = (r) =>
   r.keys().reduce((acc, item) => {
@@ -13,6 +13,13 @@ const importAll = (r) =>
 export const heroTextureImports = importAll(
   require.context("../../assets/herophotos", false, /\.(png|jpe?g|svg)$/)
 );
+
+const featuredPhotos = [
+  { src: require("../../assets/herophotos/IMG_7868.jpeg"), alt: "Detailed black Harley-Davidson tank and engine" },
+  { src: require("../../assets/herophotos/harley pic 3 for website.webp"), alt: "Red motorcycle with polished chrome" },
+  { src: require("../../assets/herophotos/harley pic 11 for website.webp"), alt: "Custom turquoise motorcycle" },
+  { src: require("../../assets/herophotos/harley pic 5 for website.webp"), alt: "Custom painted motorcycle tank and engine" }
+];
 
 const MainCarousel = () => (
   <Box id="top" component="section" sx={{
@@ -35,7 +42,7 @@ const MainCarousel = () => (
       </Typography>
       <Box>
         <Typography aria-label="5 stars" sx={{ color: "#f2c66d", fontSize: 24, letterSpacing: 4 }}>★★★★★</Typography>
-        <Typography sx={{ fontSize: 14, color: "#fff" }}>84+ Five-Star Google Reviews</Typography>
+        <Typography sx={{ fontSize: 14, color: "#fff" }}>5.0 Google Rating · 84 Reviews</Typography>
       </Box>
       <Button component="a" href="https://calendly.com/down2the_detail/estimate?month=2023-07"
         target="_blank" rel="noopener noreferrer" variant="contained"
@@ -53,15 +60,15 @@ const MainCarousel = () => (
     </Box>
     <Box sx={{ display: { xs: "none", md: "block" }, minWidth: 0, overflow: "hidden" }}>
       <Carousel infiniteLoop showThumbs={false} showIndicators={false} showStatus={false} autoPlay interval={6000}>
-        {Object.values(heroTextureImports).map((texture, index) => (
+        {featuredPhotos.map((photo, index) => (
           <Box key={index} sx={{ height: "calc(100vh - 80px)", minHeight: 520 }}>
-            <img src={texture} alt="Down to the Details detailing work" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <img src={photo.src} alt={photo.alt} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
           </Box>
         ))}
       </Carousel>
     </Box>
     <Box sx={{ display: { xs: "block", md: "none" }, height: { xs: 250, sm: 350 }, overflow: "hidden" }}>
-      <img src={heroTwo} alt="Down to the Details" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      <img src={featuredPhotos[0].src} alt={featuredPhotos[0].alt} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
     </Box>
   </Box>
 );
