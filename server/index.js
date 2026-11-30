@@ -57,7 +57,7 @@ app.get('/api/reviews', async (req, res) => {
 });
 
 app.use((req, res) => {
-    res.sendFile(path.resolve(__dirname, 'client', 'build', 'index.html'));
+res.sendFile(path.resolve(__dirname, '..', 'client', 'build', 'index.html'));
 });
 // if not in production use the port 5000
 const PORT = process.env.PORT || 5001;
