@@ -1,11 +1,10 @@
-import React, { useState, useEffect } from 'react';
+
+import React, { useState, useEffect } from "react";
 import { Box, Button, Typography } from "@mui/material";
 import useMediaQuery from "@mui/material/useMediaQuery";
-import { Link as ScrollLink } from "react-scroll";
-import { useNavigate } from "react-router-dom";
-import { animateScroll as scroll } from "react-scroll";
-import { menu, close, navLinks } from "../../assets";
-import Gallery from '../home/Gallery';
+import { Link, useLocation } from "react-router-dom";
+import { menu, close } from "../../assets";
+import Gallery from "../home/Gallery";
 
 const importAll = (r) =>
   r.keys().reduce((acc, item) => {
@@ -14,164 +13,240 @@ const importAll = (r) =>
   }, {});
 
 export const heroTextureImports = importAll(
-  require.context("../../assets/logo", false, /\.(png|PNG|jpe?g|svg)$/)
+  require.context(
+    "../../assets/logo",
+    false,
+    /\.(png|PNG|jpe?g|svg)$/
+  )
 );
 
+const navigation = [
+  { title: "HOME", to: "/" },
+  {
+    title: "MOTORCYCLES",
+    to: "/motorcycle-detailing",
+  },
+  {
+    title: "AUTOMOTIVE",
+    to: "/#automotive-detailing",
+  },
+  { title: "ABOUT", to: "/#about" },
+  { title: "CONTACT", to: "/#footer" },
+];
+
 function Navbar() {
-  const navigate = useNavigate();
-  const breakPoint = useMediaQuery("(min-width:560px)");
+  const location = useLocation();
+  const desktop = useMediaQuery("(min-width:1000px)");
   const [toggle, setToggle] = useState(false);
-  const [active, setActive] = useState('');
-  const logo = heroTextureImports["IMG_5789.PNG"];
   const [showGallery, setShowGallery] = useState(false);
 
-  const toggleGallery = () => {
-    console.log("Toggling gallery view, current state:", showGallery);
-    setShowGallery(prevState => !prevState);
-  };
+  const logo = heroTextureImports["IMG_5789.PNG"];
 
   useEffect(() => {
-    console.log("Gallery visibility changed:", showGallery);
-  }, [showGallery]);
+    setToggle(false);
+
+    if (location.hash) {
+      const timer = setTimeout(() => {
+        const element = document.getElementById(
+          location.hash.substring(1)
+        );
+
+        if (element) {
+          const top =
+            element.getBoundingClientRect().top +
+            window.scrollY -
+            90;
+
+          window.scrollTo({
+            top,
+            behavior: "smooth",
+          });
+        }
+      }, 150);
+
+      return () => clearTimeout(timer);
+    }
+  }, [location.pathname, location.hash]);
+
+  const renderLinks = () =>
+    navigation.map((link) => (
+      <Typography
+        key={link.title}
+        component={Link}
+        to={link.to}
+        onClick={() => {
+          setToggle(false);
+
+          if (
+            link.to === "/" &&
+            location.pathname === "/"
+          ) {
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth",
+            });
+          }
+
+          if (
+            link.to === "/motorcycle-detailing" &&
+            location.pathname === "/motorcycle-detailing"
+          ) {
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth",
+            });
+          }
+        }}
+        sx={{
+          color: "#fff",
+          textDecoration: "none",
+          fontSize: "12px",
+          fontWeight: 500,
+          letterSpacing: "1.5px",
+          whiteSpace: "nowrap",
+          "&:hover": {
+            color: "#aaa",
+          },
+        }}
+      >
+        {link.title}
+      </Typography>
+    ));
+
+  const galleryButton = (
+    <Button
+      onClick={() => {
+        setToggle(false);
+        setShowGallery(true);
+      }}
+      sx={{
+        color: "#fff",
+        border: "1px solid #fff",
+        borderRadius: 0,
+        px: 2,
+        py: 1,
+        fontSize: "12px",
+        letterSpacing: "1.5px",
+        whiteSpace: "nowrap",
+        "&:hover": {
+          backgroundColor: "#fff",
+          color: "#111",
+        },
+      }}
+    >
+      VIEW GALLERY
+    </Button>
+  );
 
   return (
     <Box
-      display="flex"
-      alignItems="center"
-      width="100%"
-      backgroundColor="black"
-      color="black"
-      position="fixed"
-      top="0"
-      left="0"
-      zIndex="999"
+      sx={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        width: "100%",
+        backgroundColor: "#000",
+        zIndex: 999,
+      }}
     >
       <Box
-        width="90%"
-        margin="auto"
-        display="flex"
-        justifyContent="space-between"
-        alignItems="center"
+        sx={{
+          width: "92%",
+          maxWidth: "1500px",
+          mx: "auto",
+          height: "80px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
       >
+        {/* Existing company logo */}
         <Box
-          display='flex'
-          alignItems='center'
-          columnGap='20px'
+          component={Link}
+          to="/"
           onClick={() => {
-            navigate("/");
-            scroll.scrollToTop(); // Scroll to top
+            setToggle(false);
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth",
+            });
           }}
-          sx={{ "&:hover": { cursor: "pointer" } }}
+          sx={{ display: "flex" }}
         >
-          <img src={logo} alt="Washing" style={{ width: '150px', height: '80px', objectFit: 'cover', borderRadius: '4px' }} />
+          <img
+            src={logo}
+            alt="Down to the Details LLC"
+            style={{
+              width: "150px",
+              height: "80px",
+              objectFit: "cover",
+            }}
+          />
         </Box>
-        <Box display='flex' alignItems='center'>
-          {!breakPoint && (<Box
-            display="flex"
-            zIndex="2"
+
+        {/* Desktop navigation */}
+        {desktop ? (
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 3,
+            }}
           >
-            (<img
-              src={toggle ? close : menu}
-              alt="menu"
-              width='28px'
-              height='28px'
-              cursor="pointer"
-              onClick={() => setToggle(!toggle)}
-              zIndex='1000'
-            />
-
-            {toggle && (<Box
-              display='flex'
-              flexDirection='column'
-              position='absolute'
-              top='80px'
-              right='0px'
-              backgroundColor='black'
-              alignItems='center'
-              justifyContent='flex-start'
-            >
-              <ul
-                style={{ listStyleType: 'none', textDecoration: 'none', margin: 0, padding: 0, marginBottom: -13 }}
-              >
-                {navLinks.map((link) => (
-                  <li
-                    key={link.id}
-                    color={`${active === link.title ? '#ff9900' : 'white'}`}
-                    onClick={() => {
-                      setToggle(!toggle)
-                      setActive(link.title)
-                    }}
-
-                    style={{ marginTop: '5px' }}
-                  >
-                    <ScrollLink to={link.id} smooth={true} duration={500} className="" offset={-100}>
-                      <Typography style={{ color: active === link.title ? '#ff9900' : 'white', fontSize: '14px' }}>
-                        {link.title}
-                      </Typography>
-                    </ScrollLink>
-                  </li>
-                ))};
-              </ul>
-              <Button style={{ borderRadius: '4px', border: '1px solid white', margin: '5px' }} onClick={toggleGallery} >
-                <Typography variant='outlined' style={{ letterSpacing: '2px', color: 'white' }}>
-                  VIEW GALLERY
-                </Typography>
-              </Button>
-            </Box>
-            )}
+            {renderLinks()}
+            {galleryButton}
           </Box>
-          )}
-          {breakPoint && (
-            <Box
-              display='flex'
-              flexDirection='row'
-              zIndex='2'
-            >
-              <ul
-                style={{ listStyleType: 'none', textDecoration: 'none', justifyContent: 'end', display: 'flex' }}
-              >
-                {navLinks.map((link) => (
-                  <li
-                    key={link.id}
-                    color={`${active === link.title ? '#ff9900' : 'white'}`}
-                    onClick={() => {
-                      setToggle(!toggle)
-                      setActive(link.title)
-                    }}
-                    style={{ marginRight: '15px', cursor: "pointer" }}
-                  >
-                    <ScrollLink to={link.id} smooth={true} duration={500} className="" offset={-100}>
-                      <Typography style={{ color: active === link.title ? '#ff9900' : 'white', fontSize: '15px', fontWeight: '200', letterSpacing: '3px' }}>
-                        {link.title}
-                      </Typography>
-                    </ScrollLink>
-                  </li>
-                ))};
-              </ul>
-            </Box>
-          )}
-          {breakPoint && (
-            <Button
-              style={{
-                borderRadius: '4px',
-                border: '1px solid white'
-              }}
-              onClick={toggleGallery}
-            >
-              <Typography variant='outlined' style={{ letterSpacing: '2px', color: 'white' }}>
-                VIEW GALLERY
-              </Typography>
-            </Button>
-          )}
-
-          {/* Render Gallery component only when showGallery is true */}
-          {showGallery && <Gallery onClose={toggleGallery} />}
-        </Box>
+        ) : (
+          <Box
+            component="button"
+            aria-label={
+              toggle ? "Close menu" : "Open menu"
+            }
+            aria-expanded={toggle}
+            onClick={() => setToggle(!toggle)}
+            sx={{
+              background: "transparent",
+              border: "none",
+              cursor: "pointer",
+              p: 1,
+            }}
+          >
+            <img
+              src={toggle ? close : menu}
+              alt=""
+              width="28"
+              height="28"
+            />
+          </Box>
+        )}
       </Box>
-    </Box >
+
+      {/* Mobile navigation */}
+      {!desktop && toggle && (
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 4,
+            backgroundColor: "#000",
+            borderTop: "1px solid #333",
+            py: 4,
+          }}
+        >
+          {renderLinks()}
+          {galleryButton}
+        </Box>
+      )}
+
+      {/* Existing photo gallery */}
+      {showGallery && (
+        <Gallery
+          onClose={() => setShowGallery(false)}
+        />
+      )}
+    </Box>
   );
 }
 
 export default Navbar;
-
-
