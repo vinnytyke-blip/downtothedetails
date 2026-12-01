@@ -2,6 +2,8 @@
 import React from "react";
 import { Box, Typography, Button, Divider } from "@mui/material";
 
+import engineBeforeAfter from "../../assets/herophotos/harley-before-after.webp";
+
 const bookingUrl = "https://calendly.com/down2the_detail/estimate";
 
 const services = [
@@ -68,11 +70,16 @@ const MotorcycleServices = () => {
       <Box
         sx={{
           ...sectionStyle,
-          textAlign: "center",
-          maxWidth: "1000px",
+          textAlign: { xs: "center", md: "left" },
+          maxWidth: "1320px",
           margin: "auto",
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
+          alignItems: "center",
+          gap: { xs: 4, md: 7 },
         }}
       >
+        <Box>
         <Typography
           sx={{
             fontSize: "12px",
@@ -118,6 +125,8 @@ const MotorcycleServices = () => {
         >
           Book Your Detail
         </Button>
+        </Box>
+        <Box component="img" src="/IMG_8014.jpeg" alt="Detailed black Harley-Davidson touring motorcycle" sx={{ width: "100%", height: { xs: 340, md: 560 }, objectFit: "cover", objectPosition: "center", display: "block" }} />
       </Box>
 
       {/* Trust indicators */}
@@ -190,6 +199,30 @@ const MotorcycleServices = () => {
           before beginning our comprehensive detailing
           process.
         </Typography>
+      </Box>
+
+      <Box sx={{ ...sectionStyle, maxWidth: "1200px", mx: "auto" }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, alignItems: "center", gap: 5 }}>
+          <Box component="img" src={engineBeforeAfter} alt="Harley-Davidson engine before and after detailing" loading="lazy" sx={{ width: "100%", display: "block" }} />
+          <Box>
+            <Typography sx={{ letterSpacing: "3px", fontSize: 12, mb: 2 }}>REAL WORK. REAL RESULTS.</Typography>
+            <Typography component="h2" sx={{ fontSize: { xs: 28, md: 40 }, fontWeight: 700, mb: 2 }}>The difference is in the details.</Typography>
+            <Typography sx={{ lineHeight: 1.9, mb: 3 }}>From intricate cooling fins to chrome and painted surfaces, our process focuses on the areas that make a motorcycle look its best.</Typography>
+            <Button href={bookingUrl} target="_blank" rel="noopener noreferrer" sx={bookingButton}>Book Your Detail</Button>
+          </Box>
+        </Box>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 3, mt: 5 }}>
+          {[
+            ["/IMG_8013.jpeg", "Careful preparation"],
+            ["/IMG_8017.jpeg", "Thorough foam wash"],
+            ["/IMG_8015.jpeg", "Attention to the finish"],
+          ].map(([src, label]) => (
+            <Box key={src}>
+              <Box component="img" src={src} alt={label} loading="lazy" sx={{ width: "100%", height: { xs: 340, md: 360 }, objectFit: "cover", display: "block" }} />
+              <Typography sx={{ fontWeight: 600, mt: 2 }}>{label}</Typography>
+            </Box>
+          ))}
+        </Box>
       </Box>
 
       {/* Signature Detail */}
