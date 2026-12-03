@@ -69,7 +69,7 @@ function Navbar() {
   }, [location.pathname, location.hash]);
 
   const renderLinks = () =>
-    navigation.map((link) => link.title === "CONTACT" && location.pathname === "/motorcycle-detailing" ? { title: "INQUIRY", to: "/motorcycle-detailing#inquiry" } : link).map((link) => (
+    navigation.map((link) => link.title === "CONTACT" && location.pathname === "/motorcycle-detailing" ? { title: "CONTACT", to: "/motorcycle-detailing#inquiry" } : link).map((link) => (
       <Typography
         key={link.title}
         component={Link}
