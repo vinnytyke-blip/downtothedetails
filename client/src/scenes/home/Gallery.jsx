@@ -3,6 +3,9 @@ import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 import { images } from "../../assets";
 
 const harleyPhotos = [
+    "/IMG_8013.jpeg",
+    "/IMG_8017.jpeg",
+    "/IMG_8015.jpeg",
     "/harley-8092.webp",
     "/harley-8119.webp",
     "/harley-8191.webp",
