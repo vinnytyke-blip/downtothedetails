@@ -1,31 +1,29 @@
 import React, { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
-import Lottie from 'react-lottie';
-import { lottieMessage } from '../../assets';
 import { contactus } from '../../assets';
 
 export const Contact = ({ motorcycle = false }) => {
     const form = useRef();
-    const [messageSent, setMessageSent] = useState(false);
+    const [status, setStatus] = useState('idle');
+    const pending = useRef(false);
 
-    const sendEmail = (e) => {
+    const sendEmail = async (e) => {
         e.preventDefault();
-
-        emailjs
-            .sendForm('service_3m8lq6v', 'template_3gozzmd', form.current, {
+        if (pending.current) return;
+        pending.current = true;
+        setStatus('sending');
+        try {
+            await emailjs.sendForm('service_3m8lq6v', 'template_3gozzmd', form.current, {
                 publicKey: 'K-1RrqgaTjullNpjd',
-            })
-            .then(
-                () => {
-                    console.log('SUCCESS!');
-                    setMessageSent(true);
-                    form.current.reset();
-                    setTimeout(() => setMessageSent(false), 3000); // Hide message after 3 seconds
-                },
-                (error) => {
-                    console.log('FAILED...', error.text);
-                },
-            );
+            });
+            form.current?.reset();
+            setStatus('success');
+        } catch (error) {
+            console.error('Inquiry delivery failed:', error);
+            setStatus('error');
+        } finally {
+            pending.current = false;
+        }
     };
 
     return (
@@ -37,33 +35,6 @@ export const Contact = ({ motorcycle = false }) => {
                 position: 'relative',
             }}
         >
-            {messageSent && (
-                <div
-                    style={{
-                        position: 'fixed', // Fixes the position relative to the screen
-                        top: '50%', // Centers vertically
-                        left: '50%', // Centers horizontally
-                        transform: 'translate(-50%, -50%)', // Offsets the element to truly center it
-                        display: 'flex',
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        backgroundColor: 'rgba(0, 0, 0, 0.5)', // Dim background
-                        width: '100%',
-                        height: '100%',
-                    }}
-                >
-                    <Lottie
-                        options={{
-                            loop: false, // Play the animation only once
-                            autoplay: true,
-                            animationData: lottieMessage,
-
-                        }}
-                        height={200}
-                        width={200}
-                    />
-                </div>
-            )}
             <div id={motorcycle ? "inquiry" : undefined} style={{ maxWidth: '600px', margin: '0 auto', scrollMarginTop: 90 }}>
                 <div style={{ marginBottom: '15px' }}>
                     <div style={{ textAlign: 'center' }}>
@@ -180,6 +151,7 @@ export const Contact = ({ motorcycle = false }) => {
                                 </div>
                                 <button
                                     type="submit"
+                                    disabled={status === "sending"}
                                     style={{
                                         border: 'none',
                                         padding: '10px 20px',
@@ -189,8 +161,18 @@ export const Contact = ({ motorcycle = false }) => {
                                         transition: 'background-color 0.3s ease',
                                     }}
                                 >
-                                    {motorcycle ? "Send Inquiry" : "Send"}
+                                    {status === "sending" ? "Sending..." : motorcycle ? "Send Inquiry" : "Send"}
                                 </button>
+                                {status === 'success' && (
+                                    <div role="status" style={{ marginTop: 16, padding: 14, background: '#173b26', color: '#fff', border: '1px solid #6db98a', borderRadius: 4 }}>
+                                        Thank you! Your inquiry has been submitted successfully. We'll be in touch.
+                                    </div>
+                                )}
+                                {status === 'error' && (
+                                    <div role="alert" style={{ marginTop: 16, padding: 14, background: '#412020', color: '#fff', border: '1px solid #e39b9b', borderRadius: 4 }}>
+                                        Your inquiry could not be sent. Your information has been preserved. Please try again or call <a href="tel:+15202514949" style={{ color: '#fff', textDecoration: 'underline' }}>520-251-4949</a>.
+                                    </div>
+                                )}
                             </form>
                         </div>
                     </div>
