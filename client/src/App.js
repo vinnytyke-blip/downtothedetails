@@ -11,7 +11,6 @@ import MainCarousel from "./scenes/home/MainCarousel";
 import Testimonials from "./scenes/home/Testimonials";
 import Services from "./scenes/home/Services";
 import MotorcycleServices from "./scenes/home/MotorcycleServices";
-import Quote from "./scenes/home/Quote";
 import About from "./scenes/home/About";
 import NavBar from "./scenes/global/Navbar";
 import Footer from "./scenes/global/Footer";
@@ -33,7 +32,6 @@ const HomePage = () => {
       <MainCarousel />
       <Box position="relative" zIndex={2} bgcolor="white">
         <Services />
-        <Quote />
         <About />
         <Testimonials />
         <Contact />
