@@ -449,7 +449,7 @@ const MotorcycleServices = () => {
           <Typography component="h2" sx={{ fontSize: { xs: 26, md: 34 }, fontWeight: 700, textAlign: "center", mb: 4 }}>More Than a Detail</Typography>
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" }, gap: 2 }}>
             {[
-              ["Before & After Photos", "See your motorcycle's transformation."],
+              ["Personalized Final Walkthrough", "Review the finished motorcycle together before we leave."],
               ["Personalized Aftercare", "Expert advice to maintain your finish."],
               ["Preferred Rider Scheduling", "Returning customers get advance booking opportunities before major riding events."],
             ].map(([name, description]) => (
