@@ -232,7 +232,7 @@ const MotorcycleServices = () => {
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, minmax(0, 1fr))" }, gap: 3 }}>
             {[
               ["8089", "01 — Preparation"],
-              ["8133", "02 — Deep cleaning"],
+              ["8119", "02 — Deep cleaning"],
               ["8180", "03 — Finished result"],
             ].map(([id, label]) => (
               <Box key={id}>
@@ -676,18 +676,6 @@ const MotorcycleServices = () => {
               >
                 {faq.a}
               </Typography>
-            </Box>
-          ))}
-        </Box>
-      </Box>
-
-      <Box sx={{ ...sectionStyle, maxWidth: "1200px", mx: "auto" }}>
-        <Typography component="h2" sx={{ textAlign: "center", fontSize: { xs: 28, md: 40 }, fontWeight: 700, mb: 2 }}>Motorcycle Detailing Gallery</Typography>
-        <Typography sx={{ textAlign: "center", color: "#666", mb: 4 }}>A closer look at our motorcycle detailing work. Select any photo to view it in full.</Typography>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", sm: "repeat(3, minmax(0, 1fr))", md: "repeat(4, minmax(0, 1fr))" }, gap: { xs: 1.5, md: 2.5 } }}>
-          {["8092", "8101", "8104", "8109", "8118", "8119", "8124", "8158", "8174", "8189", "8191"].map((id, index) => (
-            <Box component="a" key={id} href={"/harley-" + id + ".webp"} target="_blank" rel="noopener noreferrer" sx={{ display: "block", overflow: "hidden" }}>
-              <Box component="img" src={"/harley-" + id + ".webp"} alt={"Motorcycle detailing gallery photo " + (index + 1)} loading="lazy" sx={{ width: "100%", aspectRatio: "4 / 5", objectFit: "cover", display: "block", transition: "transform 0.2s", "&:hover": { transform: "scale(1.03)" } }} />
             </Box>
           ))}
         </Box>
