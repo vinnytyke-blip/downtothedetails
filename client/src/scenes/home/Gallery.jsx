@@ -3,6 +3,9 @@ import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 import { images } from "../../assets";
 
 const harleyPhotos = [
+    "/harley-8092.webp",
+    "/harley-8119.webp",
+    "/harley-8191.webp",
     require("../../assets/herophotos/harley-before-after.webp"),
     require("../../assets/herophotos/harley-red-chrome.webp"),
     require("../../assets/herophotos/harley-foam-wash.webp"),
