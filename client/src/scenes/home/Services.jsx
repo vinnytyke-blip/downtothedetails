@@ -27,33 +27,9 @@ const Services = () => {
       id="services"
       sx={{
         backgroundColor: "#fff",
-        py: { xs: 5, md: 8 },
+        pb: { xs: 5, md: 8 },
       }}
     >
-      {/* Service introduction */}
-      <Box sx={{ textAlign: "center", px: 3, mb: 5 }}>
-        <Typography
-          component="h2"
-          sx={{
-            fontSize: { xs: "30px", md: "42px" },
-            fontWeight: 700,
-            letterSpacing: "2px",
-          }}
-        >
-          OUR SERVICES
-        </Typography>
-
-        <Typography
-          sx={{
-            color: "#666",
-            mt: 2,
-            lineHeight: 1.8,
-          }}
-        >
-          Professional mobile detailing at your location.
-        </Typography>
-      </Box>
-
       {/* Motorcycle detailing */}
       <Box
         sx={{
@@ -113,19 +89,33 @@ const Services = () => {
           component={Link}
           to="/motorcycle-detailing"
           sx={{
-            backgroundColor: "#fff",
+            backgroundColor: "#e9b45b",
             color: "#111",
-            borderRadius: 0,
-            px: 4,
-            py: 2,
-            fontWeight: 700,
+            border: "2px solid #e9b45b",
+            borderRadius: "4px",
+            padding: "15px 26px",
+            minHeight: 54,
+            fontSize: 15,
+            fontWeight: 800,
             letterSpacing: "1px",
-            "&:hover": {
-              backgroundColor: "#ddd",
+            maxWidth: "100%",
+            boxShadow: "0 4px 0 #111, 0 8px 18px rgba(0,0,0,0.15)",
+            animation: "exploreAttention 1.8s ease-in-out 3",
+            transition: "transform 180ms ease, background-color 180ms ease",
+            "@keyframes exploreAttention": {
+              "0%, 100%": { boxShadow: "0 0 0 0 rgba(233,180,91,0)" },
+              "50%": { boxShadow: "0 0 0 7px rgba(233,180,91,0.35)" },
+            },
+            "&:hover": { backgroundColor: "#f4c97f", transform: "translateY(-2px)" },
+            "&:focus-visible": { outline: "3px solid #fff", outlineOffset: 4 },
+            "@media (prefers-reduced-motion: reduce)": {
+              animation: "none",
+              transition: "none",
+              "&:hover": { transform: "none" },
             },
           }}
         >
-          Explore Motorcycle Detailing
+          Explore Motorcycle Detailing <Box component="span" aria-hidden="true" sx={{ ml: 1.5, fontSize: 22, lineHeight: 1 }}>→</Box>
         </Button>
       </Box>
 
