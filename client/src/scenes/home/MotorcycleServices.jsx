@@ -572,7 +572,7 @@ const MotorcycleServices = () => {
       </Box>
 
       {/* Final booking section */}
-      <Box
+      <Box id="inquiry"
         sx={{
           ...sectionStyle,
           backgroundColor: "#111",
@@ -614,6 +614,16 @@ const MotorcycleServices = () => {
         >
           Schedule Your Detail <BookingArrow />
         </Button>
+        <Typography sx={{ mt: 4, mb: 2, color: "#ddd", fontSize: 15 }}>Questions about your motorcycle or a custom quote? Contact us directly.</Typography>
+        <Box sx={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 2 }}>
+          {[
+            ["Call Us", "tel:+15202514949"],
+            ["Text Us", "sms:+15202514949"],
+          ].map(([label, href]) => (
+            <Button key={label} href={href} variant="outlined" sx={{ color: "#fff", borderColor: "#aaa", borderRadius: 1, px: 3, py: 1.5, minWidth: 140, fontWeight: 700, "&:hover": { borderColor: "#fff", backgroundColor: "#292929" } }}>{label}</Button>
+          ))}
+        </Box>
+        <Typography sx={{ color: "#ccc", fontSize: 14, mt: 2 }}>520-251-4949</Typography>
       </Box>
     </Box>
   );
