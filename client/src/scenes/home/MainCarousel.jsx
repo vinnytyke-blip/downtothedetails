@@ -80,18 +80,18 @@ const MainCarousel = () => {
                 <Box sx={{ display: "grid", placeItems: "center", width: 44, height: 44, borderRadius: "50%", bgcolor: "#fff", color: "#111", ...attention, "@media (prefers-reduced-motion: reduce)": { animation: "none" } }}>
                   {name === "Instagram" ? <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg> : <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2h3c.3 2.4 1.7 4 4 4.3v3a8 8 0 0 1-4-1.4v8a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V2z"/></svg>}
                 </Box>
-                <Box sx={{ textAlign: "left" }}><Typography sx={{ fontWeight: 700, fontSize: 15 }}>{name} <Box className="social-arrow" component="span" aria-hidden="true" sx={{ display: "inline-block", transition: "transform .2s", color: gold }}>↗</Box></Typography><Typography sx={{ fontSize: 12, color: "#ccc" }}>{handle}</Typography></Box>
+                <Box sx={{ textAlign: "left" }}><Typography sx={{ fontWeight: 700, fontSize: 15 }}>{name} <Box className="social-arrow" component="span" aria-hidden="true" sx={{ display: "inline-flex", verticalAlign: "middle", transition: "transform .2s", color: gold }}><svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"/></svg></Box></Typography><Typography sx={{ fontSize: 12, color: "#ccc" }}>{handle}</Typography></Box>
               </Box>
             ))}
           </Box>
         </Box>
       </Box>
-      <Box sx={{ minWidth: 0, width: "100%", maxWidth: 850, mx: "auto" }}>
+      <Box sx={{ minWidth: 0, width: "100%", maxWidth: 710, mx: "auto" }}>
         <Box sx={{ p: "6px", boxSizing: "border-box", border: "1px solid #777", bgcolor: "#080808", boxShadow: "0 12px 30px rgba(0,0,0,.35)" }}>
           <Carousel infiniteLoop showThumbs={false} showIndicators={true} showStatus={false} autoPlay={playing && !reducedMotion} interval={6000} renderArrowPrev={renderArrow("left")} renderArrowNext={renderArrow("right")} useKeyboardArrows stopOnHover>
             {featuredPhotos.map((photo, index) => (
               <Box key={index} sx={{ bgcolor: "#080808", pb: 3 }}>
-                <Box component="img" src={photo.src} alt={photo.alt} sx={{ display: "block", width: "100%", aspectRatio: { xs: "4 / 3", md: "5 / 4" }, height: "auto", objectFit: "cover", objectPosition: "center" }} />
+                <Box component="img" src={photo.src} alt={photo.alt} sx={{ display: "block", width: "100%", aspectRatio: { xs: "4 / 3", md: "5 / 4" }, height: "auto", maxHeight: { md: "min(560px, 68vh)" }, objectFit: "cover", objectPosition: "center" }} />
                 <Typography sx={{ py: 1, color: "#ddd", fontSize: 12, letterSpacing: 1 }}>{photo.caption}</Typography>
               </Box>
             ))}
