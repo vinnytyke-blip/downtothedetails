@@ -1,5 +1,4 @@
 import { Box, Typography, Button } from "@mui/material";
-import { Link } from "react-router-dom";
 import porschePhoto from "../../assets/prophotos/porsche.webp";
 import corvairPhoto from "../../assets/prophotos/Corvair mobile detail.webp";
 
@@ -43,7 +42,7 @@ const vehicleTypes = ["Cars", "SUVs & Trucks", "Oversized Vehicles"];
 
 const InclusionList = ({ title, items }) => (
   <Box sx={{ minWidth: 0 }}>
-    <Typography component="h4" sx={{ fontWeight: 700, fontSize: 16, mb: 1.5, pb: 1, borderBottom: "1px solid #ddd" }}>{title}</Typography>
+    <Typography component="h3" sx={{ fontWeight: 700, fontSize: 16, mb: 1.5, pb: 1, borderBottom: "1px solid #ddd" }}>{title}</Typography>
     <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0 }}>
       {items.map(item => (
         <Box component="li" key={item} sx={{ display: "flex", alignItems: "flex-start", gap: 1.2, mb: 1, fontSize: 14, lineHeight: 1.6 }}>
@@ -57,7 +56,7 @@ const InclusionList = ({ title, items }) => (
 const ServiceCard = ({ title, description, prices, full }) => (
   <Box component="article" sx={{ display: "flex", flexDirection: "column", minWidth: 0, bgcolor: "#fff", border: "1px solid #d9d9d9", borderTop: full ? "4px solid #e9b45b" : "4px solid #111", boxShadow: "0 6px 20px rgba(0,0,0,.06)", p: { xs: 2.5, sm: 3.5 } }}>
     <Typography sx={{ fontSize: 12, letterSpacing: 1.8, fontWeight: 700, color: "#555", mb: 1 }}>{full ? "COMPLETE INTERIOR + EXTERIOR" : "INTERIOR ONLY"}</Typography>
-    <Typography component="h3" sx={{ fontSize: { xs: 25, md: 29 }, fontWeight: 700, lineHeight: 1.2, mb: 1.5 }}>{title}</Typography>
+    <Typography component="h2" sx={{ fontSize: { xs: 25, md: 29 }, fontWeight: 700, lineHeight: 1.2, mb: 1.5 }}>{title}</Typography>
     <Typography sx={{ color: "#555", lineHeight: 1.7, mb: 3, minHeight: { lg: "3.4em" } }}>{description}</Typography>
     <Box sx={{ bgcolor: "#f5f5f5", px: { xs: 1.5, sm: 2 }, py: 1, mb: 3 }}>
       <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.5, color: "#555", pt: 1 }}>STARTING PRICES</Typography>
@@ -76,107 +75,14 @@ const ServiceCard = ({ title, description, prices, full }) => (
   </Box>
 );
 
-const Services = () => {
+const AutomotiveServices = () => {
   return (
-    <Box id="services" sx={{ backgroundColor: "#fff", pb: { xs: 5, md: 8 } }}>
-      {/* Motorcycle detailing */}
-      <Box
-        sx={{
-          backgroundColor: "#f5f5f5",
-          borderTop: "3px solid #e9b45b",
-          color: "#111",
-          textAlign: "center",
-          py: { xs: 6, md: 8 },
-          px: 3,
-        }}
-      >
-        <Typography
-          sx={{
-            fontSize: "12px",
-            fontWeight: 700,
-            color: "#555",
-            letterSpacing: "3px",
-            mb: 2,
-          }}
-        >
-          OUR SPECIALTY
-        </Typography>
-
-        <Typography
-          component="h2"
-          sx={{
-            fontSize: { xs: "30px", md: "44px" },
-            fontWeight: 700,
-            mb: 3,
-          }}
-        >
-          Motorcycle Detailing
-        </Typography>
-
-        <Typography
-          sx={{
-            maxWidth: "650px",
-            mx: "auto",
-            lineHeight: 1.8,
-            mb: 3,
-          }}
-        >
-          Specialized Harley-Davidson detailing with
-          meticulous preparation, comprehensive cleaning
-          and attention to every detail. Your motorcycle
-          deserves more than a wash.
-        </Typography>
-
-        <Typography
-          sx={{
-            fontSize: "15px",
-            letterSpacing: "1px",
-            mb: 4,
-          }}
-        >
-          SIGNATURE DETAILS STARTING AT $249
-        </Typography>
-
-        <Button
-          component={Link}
-          to="/motorcycle-detailing"
-          sx={{
-            backgroundColor: "#e9b45b",
-            color: "#111",
-            border: "2px solid #e9b45b",
-            borderRadius: "4px",
-            padding: "15px 26px",
-            minHeight: 54,
-            fontSize: 15,
-            fontWeight: 800,
-            letterSpacing: "1px",
-            maxWidth: "100%",
-            boxShadow: "0 4px 0 #111, 0 8px 18px rgba(0,0,0,0.15)",
-            animation: "exploreAttention 1.8s ease-in-out 3",
-            transition: "transform 180ms ease, background-color 180ms ease",
-            "@keyframes exploreAttention": {
-              "0%, 100%": { boxShadow: "0 0 0 0 rgba(233,180,91,0)" },
-              "50%": { boxShadow: "0 0 0 7px rgba(233,180,91,0.35)" },
-            },
-            "&:hover": { backgroundColor: "#f4c97f", transform: "translateY(-2px)" },
-            "&:focus-visible": { outline: "3px solid #111", outlineOffset: 4 },
-            "@media (prefers-reduced-motion: reduce)": {
-              animation: "none",
-              transition: "none",
-              "&:hover": { transform: "none" },
-            },
-          }}
-        >
-          Explore Motorcycle Detailing <Box component="span" aria-hidden="true" sx={{ ml: 1.5, fontSize: 22, lineHeight: 1 }}>→</Box>
-        </Button>
-      </Box>
-
-
+    <Box sx={{ backgroundColor: "#fff", pb: { xs: 5, md: 8 } }}>
       <Box id="automotive-detailing" component="section" sx={{ color: "#111", maxWidth: 1240, mx: "auto", px: { xs: 2.5, md: 4 }, pt: { xs: 5, md: 8 }, scrollMarginTop: "90px" }}>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, alignItems: "center", gap: { xs: 3, md: 5 }, mb: { xs: 4, md: 5 } }}>
           <Box sx={{ textAlign: { xs: "center", md: "left" } }}>
             <Typography sx={{ fontSize: 12, fontWeight: 700, letterSpacing: 2, color: "#555", mb: 1.5 }}>PROFESSIONAL MOBILE DETAILING</Typography>
-            <Typography component="h2" sx={{ fontSize: { xs: 32, md: 44 }, lineHeight: 1.15, fontWeight: 750, mb: 2 }}>Automotive Detailing</Typography>
+            <Typography component="h1" sx={{ fontSize: { xs: 32, md: 44 }, lineHeight: 1.15, fontWeight: 750, mb: 2 }}>Automotive Detailing</Typography>
             <Typography sx={{ color: "#555", fontSize: { xs: 15, md: 17 }, lineHeight: 1.8, maxWidth: 510, mx: { xs: "auto", md: 0 } }}>Comprehensive interior and exterior detailing for cars, SUVs and trucks, delivered directly to your location.</Typography>
           </Box>
           <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1.5, minWidth: 0 }}>
@@ -195,7 +101,7 @@ const Services = () => {
         <Typography sx={{ color: "#555", fontSize: 14, textAlign: "center", lineHeight: 1.7, mt: 3, maxWidth: 830, mx: "auto" }}>Starting rates apply to normally maintained vehicles. Final pricing depends on vehicle size and condition and is confirmed before work begins; restoration-level cleaning is quoted separately.</Typography>
 
         <Box sx={{ mt: { xs: 4, md: 5 }, bgcolor: "#f5f5f5", borderLeft: "3px solid #111", p: { xs: 2.5, md: 3.5 } }}>
-          <Typography component="h3" sx={{ fontSize: 25, fontWeight: 700, mb: 1 }}>Pet Hair Removal</Typography>
+          <Typography component="h2" sx={{ fontSize: 25, fontWeight: 700, mb: 1 }}>Pet Hair Removal</Typography>
           <Typography sx={{ color: "#555", lineHeight: 1.7, mb: 2.5 }}>Loose pet hair removed during normal vacuuming is included; embedded hair requiring specialized removal is an additional service.</Typography>
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, gap: 2 }}>
             {[["Moderate", "+$50", "Noticeable accumulation requiring additional removal techniques."], ["Extreme", "+$100", "Heavy accumulation throughout the vehicle or deeply embedded hair."]].map(([title, price, desc]) => (
@@ -211,7 +117,7 @@ const Services = () => {
           <Typography sx={{ mt: 2, fontSize: 14, lineHeight: 1.7, color: "#555" }}>Please disclose pet hair when scheduling. We confirm the add-on before service begins; restoration-level removal requiring significantly more time is quoted separately.</Typography>
         </Box>
         <Box sx={{ mt: { xs: 5, md: 6 }, textAlign: "center" }}>
-          <Typography component="h3" sx={{ fontSize: { xs: 26, md: 32 }, fontWeight: 700, mb: 1 }}>Specialty Services</Typography>
+          <Typography component="h2" sx={{ fontSize: { xs: 26, md: 32 }, fontWeight: 700, mb: 1 }}>Specialty Services</Typography>
           <Typography sx={{ color: "#555", mb: 3 }}>Targeted services quoted according to your vehicle's needs.</Typography>
           <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", md: "repeat(4, minmax(0, 1fr))" }, gap: 1.5, mb: 3 }}>
             {["Paint Correction", "Ceramic Coating", "Engine Bay Detailing", "Headlight Restoration"].map(name => (
@@ -229,4 +135,4 @@ const Services = () => {
   );
 };
 
-export default Services;
+export default AutomotiveServices;

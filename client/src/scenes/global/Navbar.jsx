@@ -28,7 +28,7 @@ const navigation = [
   },
   {
     title: "AUTOMOTIVE",
-    to: "/#automotive-detailing",
+    to: "/automotive-detailing",
   },
   { title: "ABOUT", to: "/#about" },
   { title: "CONTACT", to: "/#contact" },
@@ -69,11 +69,17 @@ function Navbar() {
   }, [location.pathname, location.hash]);
 
   const renderLinks = () =>
-    navigation.map((link) => link.title === "CONTACT" && location.pathname === "/motorcycle-detailing" ? { title: "CONTACT", to: "/motorcycle-detailing#inquiry" } : link).map((link) => (
+    navigation.map((link) => {
+      if (link.title !== "CONTACT") return link;
+      if (location.pathname === "/motorcycle-detailing") return { ...link, to: "/motorcycle-detailing#inquiry" };
+      if (location.pathname === "/automotive-detailing") return { ...link, to: "/automotive-detailing#contact" };
+      return link;
+    }).map((link) => (
       <Typography
         key={link.title}
         component={Link}
         to={link.to}
+        aria-current={link.to === location.pathname && !location.hash ? "page" : undefined}
         onClick={() => {
           setToggle(false);
 
@@ -88,8 +94,8 @@ function Navbar() {
           }
 
           if (
-            link.to === "/motorcycle-detailing" &&
-            location.pathname === "/motorcycle-detailing"
+            ["/motorcycle-detailing", "/automotive-detailing"].includes(link.to) &&
+            location.pathname === link.to
           ) {
             window.scrollTo({
               top: 0,

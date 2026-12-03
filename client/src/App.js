@@ -9,7 +9,8 @@ import {
 import { Box } from "@mui/material";
 import MainCarousel from "./scenes/home/MainCarousel";
 import Testimonials from "./scenes/home/Testimonials";
-import Services from "./scenes/home/Services";
+import AutomotiveServices from "./scenes/home/Services";
+import ServiceSelection from "./scenes/home/ServiceSelection";
 import MotorcycleServices from "./scenes/home/MotorcycleServices";
 import About from "./scenes/home/About";
 import NavBar from "./scenes/global/Navbar";
@@ -31,7 +32,7 @@ const HomePage = () => {
     <>
       <MainCarousel />
       <Box position="relative" zIndex={2} bgcolor="white">
-        <Services />
+        <ServiceSelection />
         <About />
         <Testimonials />
         <Contact />
@@ -67,6 +68,23 @@ const MotorcyclePage = () => {
   );
 };
 
+const AutomotivePage = () => {
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = "Mobile Automotive Detailing | Tempe, Phoenix & Scottsdale | DTTD";
+    return () => { document.title = previousTitle; };
+  }, []);
+
+  return (
+    <Box sx={{ paddingTop: "80px", backgroundColor: "#fff", minHeight: "100vh" }}>
+      <AutomotiveServices />
+      <Testimonials />
+      <Contact />
+      <Footer />
+    </Box>
+  );
+};
+
 function App() {
   return (
     <div className="app">
@@ -76,6 +94,7 @@ function App() {
 
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/automotive-detailing" element={<AutomotivePage />} />
           <Route
             path="/motorcycle-detailing"
             element={<MotorcyclePage />}

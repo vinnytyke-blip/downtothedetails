@@ -83,7 +83,7 @@ const MainCarousel = () => {
           Detailing done right.<br/><Box component="span" sx={{ color: "#fff" }}>At your location.</Box>
         </Typography>
         <Typography sx={{ fontSize: { xs: 15, md: 17 }, lineHeight: 1.8, color: "#ddd", maxWidth: 540, mb: 2.5 }}>
-          Specialized Harley-Davidson and automotive detailing, delivered to your home or business across Phoenix, Scottsdale and Tempe.
+          Professional mobile detailing for motorcycles, cars, SUVs and trucks. Specialized Harley-Davidson care, delivered to your home or business across Tempe, Phoenix and Scottsdale.
         </Typography>
         <Box sx={{ mb: 3 }}>
           <Typography aria-label="5 stars" sx={{ color: gold, fontSize: 22, letterSpacing: 3 }}>★★★★★</Typography>
@@ -91,7 +91,7 @@ const MainCarousel = () => {
         </Box>
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5, justifyContent: { xs: "center", md: "flex-start" } }}>
           <Button href="https://calendly.com/down2the_detail/estimate" target="_blank" rel="noopener noreferrer" sx={{ ...attention, ...motion, bgcolor: gold, color: "#111", fontWeight: 800, letterSpacing: 1, borderRadius: 1, minHeight: 54, px: 3, "&:hover": { bgcolor: "#f4c97f", transform: "translateY(-2px)" } }}>Book Your Detail →</Button>
-          <Button component={Link} to="/#services" sx={{ ...motion, color: "#fff", border: "1px solid #777", borderRadius: 1, minHeight: 54, px: 2, fontWeight: 700, "&:hover": { borderColor: gold, color: gold } }}>Explore Services ↓</Button>
+          <Button component={Link} to="/#services" sx={{ ...motion, color: "#fff", border: "1px solid #777", borderRadius: 1, minHeight: 54, px: 2, fontWeight: 700, "&:hover": { borderColor: gold, color: gold } }}>Choose Your Service ↓</Button>
         </Box>
         <Box sx={{ mt: 3.5 }}>
           <Typography sx={{ color: "#ddd", fontSize: 12, letterSpacing: 2, fontWeight: 700, mb: 1.5 }}>FOLLOW OUR WORK</Typography>
