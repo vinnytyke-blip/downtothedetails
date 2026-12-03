@@ -33,8 +33,9 @@ const Services = () => {
       {/* Motorcycle detailing */}
       <Box
         sx={{
-          backgroundColor: "#111",
-          color: "#fff",
+          backgroundColor: "#f5f5f5",
+          borderTop: "3px solid #e9b45b",
+          color: "#111",
           textAlign: "center",
           py: { xs: 6, md: 8 },
           px: 3,
@@ -43,6 +44,8 @@ const Services = () => {
         <Typography
           sx={{
             fontSize: "12px",
+            fontWeight: 700,
+            color: "#555",
             letterSpacing: "3px",
             mb: 2,
           }}
@@ -107,7 +110,7 @@ const Services = () => {
               "50%": { boxShadow: "0 0 0 7px rgba(233,180,91,0.35)" },
             },
             "&:hover": { backgroundColor: "#f4c97f", transform: "translateY(-2px)" },
-            "&:focus-visible": { outline: "3px solid #fff", outlineOffset: 4 },
+            "&:focus-visible": { outline: "3px solid #111", outlineOffset: 4 },
             "@media (prefers-reduced-motion: reduce)": {
               animation: "none",
               transition: "none",
