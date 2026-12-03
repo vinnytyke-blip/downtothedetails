@@ -44,17 +44,60 @@ const sectionStyle = {
   px: { xs: 3, md: 6 },
 };
 
-const bookingButton = {
+const photoFrame = {
+  boxSizing: "border-box",
   backgroundColor: "#111",
-  color: "#fff",
-  borderRadius: 0,
-  padding: "15px 30px",
-  fontWeight: 600,
-  letterSpacing: "2px",
+  border: "1px solid #111",
+  p: 1,
+  boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
+  minWidth: 0,
+};
+
+const bookingButton = {
+  backgroundColor: "#e9b45b",
+  color: "#111",
+  border: "2px solid #111",
+  borderRadius: "4px",
+  padding: "15px 26px",
+  minHeight: 54,
+  fontSize: 15,
+  fontWeight: 800,
+  letterSpacing: "1px",
+  boxShadow: "0 4px 0 #111, 0 8px 18px rgba(0,0,0,0.15)",
+  transition: "transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease",
   "&:hover": {
-    backgroundColor: "#333",
+    backgroundColor: "#f4c97f",
+    transform: "translateY(-2px)",
+    boxShadow: "0 6px 0 #111, 0 10px 20px rgba(0,0,0,0.18)",
+  },
+  "&:focus-visible": {
+    outline: "3px solid #b47718",
+    outlineOffset: 4,
+  },
+  "@media (prefers-reduced-motion: reduce)": {
+    animation: "none",
+    transition: "none",
+    "&:hover": { transform: "none" },
   },
 };
+
+const featuredBookingButton = {
+  ...bookingButton,
+  animation: "bookingAttention 1.8s ease-in-out 3",
+  "@keyframes bookingAttention": {
+    "0%, 100%": { boxShadow: "0 4px 0 #111, 0 0 0 0 rgba(233,180,91,0)" },
+    "50%": { boxShadow: "0 4px 0 #111, 0 0 0 7px rgba(233,180,91,0.35)" },
+  },
+  "@media (prefers-reduced-motion: reduce)": {
+    animation: "none",
+    transition: "none",
+    "&:hover": { transform: "none" },
+  },
+};
+
+const BookingArrow = () => (
+  <Box component="span" aria-hidden="true" sx={{ ml: 1.5, fontSize: 22, lineHeight: 1 }}>→</Box>
+);
 
 const MotorcycleServices = () => {
   return (
@@ -121,12 +164,12 @@ const MotorcycleServices = () => {
           href={bookingUrl}
           target="_blank"
           rel="noopener noreferrer"
-          sx={bookingButton}
+          sx={featuredBookingButton}
         >
-          Book Your Detail
+          Book Your Detail <BookingArrow />
         </Button>
         </Box>
-        <Box component="img" src="/IMG_8014.jpeg" alt="Detailed black Harley-Davidson touring motorcycle" sx={{ width: "100%", height: { xs: 340, md: 560 }, objectFit: "cover", objectPosition: "center", display: "block" }} />
+        <Box sx={photoFrame}><Box component="img" src="/IMG_8014.jpeg" alt="Detailed black Harley-Davidson touring motorcycle" sx={{ width: "100%", height: { xs: 340, md: 560 }, objectFit: "cover", objectPosition: "center", display: "block" }} /></Box>
       </Box>
 
       {/* Trust indicators */}
@@ -187,7 +230,7 @@ const MotorcycleServices = () => {
 
       <Box sx={{ ...sectionStyle, maxWidth: "1200px", mx: "auto" }}>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, alignItems: "center", gap: 5 }}>
-          <Box component="figure" sx={{ m: 0, p: 1, backgroundColor: "#111", border: "1px solid #111", boxShadow: "0 8px 24px rgba(0,0,0,0.12)" }}>
+          <Box component="figure" sx={{ ...photoFrame, m: 0 }}>
             <Box component="img" src={engineBeforeAfter} alt="Harley-Davidson engine before and after detailing" loading="lazy" sx={{ width: "100%", display: "block" }} />
             <Box component="figcaption" sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", textAlign: "center", color: "#fff", pt: 1 }}>
               <Typography sx={{ fontSize: 12, letterSpacing: 2, fontWeight: 600 }}>BEFORE</Typography>
@@ -198,7 +241,7 @@ const MotorcycleServices = () => {
             <Typography sx={{ letterSpacing: "3px", fontSize: 12, mb: 2 }}>REAL WORK. REAL RESULTS.</Typography>
             <Typography component="h2" sx={{ fontSize: { xs: 28, md: 40 }, fontWeight: 700, mb: 2 }}>The difference is in the details.</Typography>
             <Typography sx={{ lineHeight: 1.9, mb: 3 }}>From intricate cooling fins to chrome and painted surfaces, our process focuses on the areas that make a motorcycle look its best.</Typography>
-            <Button href={bookingUrl} target="_blank" rel="noopener noreferrer" sx={bookingButton}>Book Your Detail</Button>
+            <Button href={bookingUrl} target="_blank" rel="noopener noreferrer" sx={bookingButton}>Book Your Detail <BookingArrow /></Button>
           </Box>
         </Box>
       </Box>
@@ -215,7 +258,7 @@ const MotorcycleServices = () => {
               ["8191", "04 — Finished result", "Clean, protected and ready to ride."],
             ].map(([id, label, description]) => (
               <Box key={id}>
-                <Box component="img" src={"/harley-" + id + ".webp"} alt={label + " of motorcycle detail"} loading="lazy" sx={{ width: "100%", aspectRatio: "4 / 5", objectFit: "cover", display: "block" }} />
+                <Box sx={photoFrame}><Box component="img" src={"/harley-" + id + ".webp"} alt={label + " of motorcycle detail"} loading="lazy" sx={{ width: "100%", aspectRatio: "4 / 5", objectFit: "cover", display: "block" }} /></Box>
                 <Typography sx={{ fontWeight: 600, mt: 2 }}>{label}</Typography>
                 <Typography sx={{ color: "#666", fontSize: 13, lineHeight: 1.6, mt: 0.75 }}>{description}</Typography>
               </Box>
@@ -364,7 +407,7 @@ const MotorcycleServices = () => {
                 rel="noopener noreferrer"
                 sx={{ ...bookingButton, mt: 3 }}
               >
-                Book Now
+                Book Now <BookingArrow />
               </Button>
             </Box>
           ))}
@@ -567,16 +610,9 @@ const MotorcycleServices = () => {
           href={bookingUrl}
           target="_blank"
           rel="noopener noreferrer"
-          sx={{
-            ...bookingButton,
-            backgroundColor: "#fff",
-            color: "#111",
-            "&:hover": {
-              backgroundColor: "#ddd",
-            },
-          }}
+          sx={{ ...featuredBookingButton, borderColor: "#e9b45b" }}
         >
-          Schedule Your Detail
+          Schedule Your Detail <BookingArrow />
         </Button>
       </Box>
     </Box>
