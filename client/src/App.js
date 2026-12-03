@@ -64,7 +64,6 @@ const MotorcyclePage = () => {
       }}
     >
       <MotorcycleServices />
-      <Contact motorcycle />
       <Footer />
     </Box>
   );
