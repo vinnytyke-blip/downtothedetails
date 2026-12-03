@@ -407,198 +407,65 @@ const MotorcycleServices = () => {
           Any additional charges will be discussed
           before work begins.
         </Typography>
+        <Divider sx={{ my: { xs: 4, md: 5 } }} />
+        <Typography component="h3" sx={{ fontSize: { xs: 23, md: 28 }, fontWeight: 700, textAlign: "center", mb: 1 }}>
+          Specialty Services
+        </Typography>
+        <Typography sx={{ textAlign: "center", color: "#666", mb: 3 }}>
+          Additional treatments, individually quoted for your motorcycle.
+        </Typography>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" }, gap: 2 }}>
+          {[
+            ["Paint Correction", "Improve gloss and reduce visible swirls."],
+            ["Ceramic Coating", "Long-lasting surface protection."],
+            ["Chrome & Metal Restoration", "Enhance the shine of metal finishes."],
+          ].map(([name, description]) => (
+            <Box key={name} sx={{ backgroundColor: "#f5f5f5", borderTop: "2px solid #111", p: 3 }}>
+              <Typography sx={{ fontWeight: 700 }}>{name}</Typography>
+              <Typography sx={{ color: "#555", fontSize: 14, mt: 1, lineHeight: 1.6 }}>{description}</Typography>
+              <Typography sx={{ fontSize: 12, fontWeight: 600, mt: 2, letterSpacing: 1 }}>CUSTOM QUOTE</Typography>
+            </Box>
+          ))}
+        </Box>
       </Box>
 
       {/* Multi-bike offer */}
-      <Box
-        sx={{
-          ...sectionStyle,
-          backgroundColor: "#111",
-          color: "#fff",
-          textAlign: "center",
-        }}
-      >
-        <Typography
-          sx={{
-            fontSize: { xs: "26px", md: "36px" },
-            fontWeight: 600,
-          }}
-        >
-          Ride Together. Save Together.
-        </Typography>
-
-        <Typography
-          sx={{
-            fontSize: { xs: "38px", md: "56px" },
-            fontWeight: 700,
-            my: 2,
-          }}
-        >
-          $25 OFF EACH BIKE
-        </Typography>
-
-        <Typography
-          sx={{
-            maxWidth: "650px",
-            mx: "auto",
-            lineHeight: 1.8,
-          }}
-        >
-          Schedule two or more motorcycles at the same
-          location on the same day and receive $25 off
-          each Signature Motorcycle Detail.
-        </Typography>
-
-        <Typography
-          sx={{ fontSize: "13px", mt: 3, color: "#ccc" }}
-        >
-          Multi-bike appointments must be coordinated
-          directly and are subject to availability.
-        </Typography>
-      </Box>
-
-      {/* Additional services */}
-      <Box
-        sx={{
-          ...sectionStyle,
-          maxWidth: "1000px",
-          mx: "auto",
-          textAlign: "center",
-        }}
-      >
-        <Typography
-          component="h2"
-          sx={{ fontSize: "30px", fontWeight: 700, mb: 4 }}
-        >
-          Specialty Services
-        </Typography>
-
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: {
-              xs: "1fr",
-              md: "repeat(3, 1fr)",
-            },
-            gap: 3,
-          }}
-        >
-          {[
-            "Paint Correction",
-            "Ceramic Coating",
-            "Chrome & Metal Restoration",
-          ].map((service) => (
-            <Box
-              key={service}
-              sx={{ border: "1px solid #ddd", p: 3 }}
-            >
-              <Typography sx={{ fontWeight: 600 }}>
-                {service}
-              </Typography>
-              <Typography
-                sx={{
-                  color: "#666",
-                  fontSize: "13px",
-                  mt: 2,
-                }}
-              >
-                Custom Quote
-              </Typography>
-            </Box>
-          ))}
+      <Box sx={{ px: { xs: 3, md: 6 }, pb: { xs: 5, md: 8 }, maxWidth: "1100px", mx: "auto" }}>
+        <Box sx={{ backgroundColor: "#111", color: "#fff", p: { xs: 3, md: 4 }, display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1.25fr" }, alignItems: "center", gap: { xs: 2, md: 5 } }}>
+          <Box>
+            <Typography sx={{ fontSize: 12, letterSpacing: 2, color: "#ccc", mb: 1 }}>RIDE TOGETHER. SAVE TOGETHER.</Typography>
+            <Typography component="h2" sx={{ fontWeight: 700, fontSize: { xs: 30, md: 40 }, lineHeight: 1.15 }}>$25 OFF EACH BIKE</Typography>
+          </Box>
+          <Box>
+            <Typography sx={{ lineHeight: 1.7 }}>Book two or more Signature Motorcycle Details at the same location on the same day.</Typography>
+            <Typography sx={{ color: "#ccc", fontSize: 13, mt: 1 }}>Coordinate directly with us. Subject to availability.</Typography>
+          </Box>
         </Box>
       </Box>
 
-      {/* Additional customer benefits */}
-      <Box
-        sx={{
-          ...sectionStyle,
-          backgroundColor: "#f5f5f5",
-          textAlign: "center",
-        }}
-      >
-        <Typography
-          component="h2"
-          sx={{ fontSize: "30px", fontWeight: 700, mb: 4 }}
-        >
-          More Than a Detail
-        </Typography>
-
-        <Box
-          sx={{
-            display: "grid",
-            gridTemplateColumns: {
-              xs: "1fr",
-              md: "repeat(3, 1fr)",
-            },
-            gap: 4,
-            maxWidth: "1000px",
-            mx: "auto",
-          }}
-        >
-          {[
-            {
-              title: "Before & After Photos",
-              description:
-                "Personal photographs documenting your motorcycle's transformation.",
-            },
-            {
-              title: "Personalized Aftercare",
-              description:
-                "Professional recommendations to help maintain your motorcycle's appearance.",
-            },
-            {
-              title: "Preferred Rider Scheduling",
-              description:
-                "Advance booking opportunities for returning customers before major riding events.",
-            },
-          ].map((benefit) => (
-            <Box key={benefit.title}>
-              <Typography
-                sx={{ fontSize: "18px", fontWeight: 600 }}
-              >
-                {benefit.title}
-              </Typography>
-              <Typography
-                sx={{ mt: 2, lineHeight: 1.8 }}
-              >
-                {benefit.description}
-              </Typography>
-            </Box>
-          ))}
+      {/* Customer benefits and workmanship promise */}
+      <Box sx={{ ...sectionStyle, backgroundColor: "#f5f5f5" }}>
+        <Box sx={{ maxWidth: "1100px", mx: "auto" }}>
+          <Typography component="h2" sx={{ fontSize: { xs: 26, md: 34 }, fontWeight: 700, textAlign: "center", mb: 4 }}>More Than a Detail</Typography>
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" }, gap: 2 }}>
+            {[
+              ["Before & After Photos", "See your motorcycle's transformation."],
+              ["Personalized Aftercare", "Expert advice to maintain your finish."],
+              ["Preferred Rider Scheduling", "Returning customers get advance booking opportunities before major riding events."],
+            ].map(([name, description]) => (
+              <Box key={name} sx={{ backgroundColor: "#fff", p: 3, border: "1px solid #e3e3e3" }}>
+                <Typography sx={{ fontSize: 22, fontWeight: 700, mb: 1 }} aria-hidden="true">✓</Typography>
+                <Typography sx={{ fontWeight: 700, fontSize: 17 }}>{name}</Typography>
+                <Typography sx={{ color: "#555", lineHeight: 1.7, fontSize: 14, mt: 1 }}>{description}</Typography>
+              </Box>
+            ))}
+          </Box>
+          <Box sx={{ mt: 3, p: { xs: 3, md: 4 }, borderLeft: "4px solid #111", backgroundColor: "#fff" }}>
+            <Typography component="h3" sx={{ fontSize: { xs: 21, md: 25 }, fontWeight: 700, mb: 1 }}>The DTTD Workmanship Promise</Typography>
+            <Typography sx={{ fontWeight: 600, mb: 1 }}>No rushing. No shortcuts.</Typography>
+            <Typography sx={{ color: "#555", lineHeight: 1.8 }}>Every Signature Detail ends with a personal walkthrough. If we overlooked an area included in your service, we'll address it before completing your appointment at no additional charge.</Typography>
+          </Box>
         </Box>
-      </Box>
-
-      {/* Workmanship promise */}
-      <Box
-        sx={{
-          ...sectionStyle,
-          textAlign: "center",
-          maxWidth: "850px",
-          mx: "auto",
-        }}
-      >
-        <Typography
-          component="h2"
-          sx={{ fontSize: "30px", fontWeight: 700, mb: 3 }}
-        >
-          The DTTD Workmanship Promise
-        </Typography>
-
-        <Typography
-          sx={{ fontSize: "17px", fontWeight: 600, mb: 3 }}
-        >
-          We don't rush. We don't cut corners.
-          We don't compromise our process.
-        </Typography>
-
-        <Typography sx={{ lineHeight: 1.9 }}>
-          Every Signature Motorcycle Detail concludes
-          with a personal walkthrough. If we've overlooked
-          an area included in your scheduled service,
-          we'll address it before completing your
-          appointment at no additional charge.
-        </Typography>
       </Box>
 
       {/* Frequently asked questions */}
