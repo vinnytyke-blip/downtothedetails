@@ -55,11 +55,11 @@ const MainCarousel = () => {
   const [playing, setPlaying] = React.useState(true);
   return (
   <Box id="top" component="section" sx={{ pt: "80px", bgcolor: "#111", color: "#fff" }}>
-    <Box sx={{ maxWidth: 1440, mx: "auto", px: { xs: 3, md: 5 }, py: { xs: 4, md: 6 }, display: "grid", gridTemplateColumns: { xs: "1fr", md: "minmax(0, 0.9fr) minmax(0, 1.1fr)" }, alignItems: "center", gap: { xs: 4, md: 6 } }}>
+    <Box sx={{ width: "100%", maxWidth: 1600, boxSizing: "border-box", mx: "auto", px: { xs: "20px", md: "48px", lg: "64px" }, py: { xs: 4, md: 5 }, display: "grid", gridTemplateColumns: { xs: "1fr", md: "minmax(0, 0.8fr) minmax(0, 1.2fr)" }, alignItems: "center", gap: { xs: 4, md: 6 } }}>
       <Box sx={{ minWidth: 0, textAlign: { xs: "center", md: "left" } }}>
-        <Typography sx={{ fontSize: 12, fontWeight: 700, letterSpacing: 2.5, color: gold, mb: 2 }}>DOWN TO THE DETAILS LLC</Typography>
+        <Typography sx={{ fontSize: 12, fontWeight: 700, letterSpacing: 2.5, color: "#fff", mb: 2 }}>DOWN TO THE DETAILS LLC</Typography>
         <Typography component="h1" sx={{ fontSize: { xs: 32, sm: 38, md: 44, lg: 50 }, fontWeight: 750, lineHeight: 1.12, mb: 2.5 }}>
-          Detailing done right.<br/><Box component="span" sx={{ color: gold }}>At your location.</Box>
+          Detailing done right.<br/><Box component="span" sx={{ color: "#fff" }}>At your location.</Box>
         </Typography>
         <Typography sx={{ fontSize: { xs: 15, md: 17 }, lineHeight: 1.8, color: "#ddd", maxWidth: 540, mb: 2.5 }}>
           Specialized Harley-Davidson and automotive detailing, delivered to your home or business across Phoenix, Scottsdale and Tempe.
@@ -72,24 +72,26 @@ const MainCarousel = () => {
           <Button href="https://calendly.com/down2the_detail/estimate" target="_blank" rel="noopener noreferrer" sx={{ ...attention, ...motion, bgcolor: gold, color: "#111", fontWeight: 800, letterSpacing: 1, borderRadius: 1, minHeight: 54, px: 3, "&:hover": { bgcolor: "#f4c97f", transform: "translateY(-2px)" } }}>Book Your Detail →</Button>
           <Button component={Link} to="/#services" sx={{ ...motion, color: "#fff", border: "1px solid #777", borderRadius: 1, minHeight: 54, px: 2, fontWeight: 700, "&:hover": { borderColor: gold, color: gold } }}>Explore Services ↓</Button>
         </Box>
-        <Box sx={{ mt: 4, pt: 2.5, borderTop: "1px solid #383838" }}>
+        <Box sx={{ mt: 3.5 }}>
           <Typography sx={{ color: "#ddd", fontSize: 12, letterSpacing: 2, fontWeight: 700, mb: 1.5 }}>FOLLOW OUR WORK</Typography>
-          <Box sx={{ display: "flex", flexWrap: "wrap", justifyContent: { xs: "center", md: "flex-start" }, gap: 1.5 }}>
+          <Box sx={{ display: "flex", flexWrap: "wrap", justifyContent: { xs: "center", md: "flex-start" }, gap: 3 }}>
             {[["Instagram", "@down2the_detail", "https://www.instagram.com/down2the_detail/"], ["TikTok", "@down2detail602", "https://www.tiktok.com/@down2detail602"]].map(([name, handle, url]) => (
-              <Box key={name} component="a" href={url} target="_blank" rel="noopener noreferrer" sx={{ ...attention, ...motion, display: "flex", alignItems: "center", gap: 1.5, textAlign: "left", textDecoration: "none", color: "#fff", border: "1px solid #666", borderRadius: 1, px: 2, py: 1.2, bgcolor: "#202020", "&:hover": { borderColor: gold, bgcolor: "#303030", transform: "translateY(-2px)" } }}>
-                <Box><Typography sx={{ fontWeight: 700, fontSize: 14 }}>{name}</Typography><Typography sx={{ fontSize: 12, color: "#ddd" }}>{handle}</Typography></Box>
-                <Box component="span" aria-hidden="true" sx={{ color: gold, fontSize: 21 }}>↗</Box>
+              <Box key={name} component="a" href={url} target="_blank" rel="noopener noreferrer" aria-label={name + " " + handle} sx={{ ...motion, display: "inline-flex", alignItems: "center", gap: 1.2, color: "#fff", textDecoration: "none", py: 1, "&:hover": { color: gold, transform: "translateY(-2px)" }, "&:hover .social-arrow": { transform: "translate(2px,-2px)" } }}>
+                <Box sx={{ display: "grid", placeItems: "center", width: 44, height: 44, borderRadius: "50%", bgcolor: "#fff", color: "#111", ...attention, "@media (prefers-reduced-motion: reduce)": { animation: "none" } }}>
+                  {name === "Instagram" ? <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg> : <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 2h3c.3 2.4 1.7 4 4 4.3v3a8 8 0 0 1-4-1.4v8a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3V2z"/></svg>}
+                </Box>
+                <Box sx={{ textAlign: "left" }}><Typography sx={{ fontWeight: 700, fontSize: 15 }}>{name} <Box className="social-arrow" component="span" aria-hidden="true" sx={{ display: "inline-block", transition: "transform .2s", color: gold }}>↗</Box></Typography><Typography sx={{ fontSize: 12, color: "#ccc" }}>{handle}</Typography></Box>
               </Box>
             ))}
           </Box>
         </Box>
       </Box>
-      <Box sx={{ minWidth: 0, width: "100%", maxWidth: 660, mx: "auto" }}>
-        <Box sx={{ p: { xs: 0.75, md: 1.25 }, border: "1px solid #666", bgcolor: "#080808", boxShadow: "0 12px 30px rgba(0,0,0,.35)" }}>
+      <Box sx={{ minWidth: 0, width: "100%", maxWidth: 850, mx: "auto" }}>
+        <Box sx={{ p: "6px", boxSizing: "border-box", border: "1px solid #777", bgcolor: "#080808", boxShadow: "0 12px 30px rgba(0,0,0,.35)" }}>
           <Carousel infiniteLoop showThumbs={false} showIndicators={true} showStatus={false} autoPlay={playing && !reducedMotion} interval={6000} renderArrowPrev={renderArrow("left")} renderArrowNext={renderArrow("right")} useKeyboardArrows stopOnHover>
             {featuredPhotos.map((photo, index) => (
-              <Box key={index} sx={{ bgcolor: "#080808", pb: 4 }}>
-                <Box component="img" src={photo.src} alt={photo.alt} sx={{ display: "block", width: "100%", height: { xs: 260, sm: 340, md: 400, lg: 440 }, objectFit: "contain" }} />
+              <Box key={index} sx={{ bgcolor: "#080808", pb: 3 }}>
+                <Box component="img" src={photo.src} alt={photo.alt} sx={{ display: "block", width: "100%", aspectRatio: { xs: "4 / 3", md: "5 / 4" }, height: "auto", objectFit: "cover", objectPosition: "center" }} />
                 <Typography sx={{ py: 1, color: "#ddd", fontSize: 12, letterSpacing: 1 }}>{photo.caption}</Typography>
               </Box>
             ))}
