@@ -1,183 +1,36 @@
-import React, { useRef, useState } from 'react';
-import emailjs from '@emailjs/browser';
-import { contactus } from '../../assets';
+import { Box, Button, Typography } from "@mui/material";
 
-export const Contact = ({ motorcycle = false }) => {
-    const form = useRef();
-    const [status, setStatus] = useState('idle');
-    const pending = useRef(false);
-
-    const sendEmail = async (e) => {
-        e.preventDefault();
-        if (pending.current) return;
-        pending.current = true;
-        setStatus('sending');
-        try {
-            await emailjs.sendForm('service_3m8lq6v', 'template_3gozzmd', form.current, {
-                publicKey: 'K-1RrqgaTjullNpjd',
-            });
-            form.current?.reset();
-            setStatus('success');
-        } catch (error) {
-            console.error('Inquiry delivery failed:', error);
-            setStatus('error');
-        } finally {
-            pending.current = false;
-        }
-    };
-
-    return (
-        <div
-            style={{
-                backgroundColor: 'black',
-                color: 'white',
-                padding: '40px 20px',
-                position: 'relative',
-            }}
-        >
-            <div id={motorcycle ? "inquiry" : undefined} style={{ maxWidth: '600px', margin: '0 auto', scrollMarginTop: 90 }}>
-                <div style={{ marginBottom: '15px' }}>
-                    <div style={{ textAlign: 'center' }}>
-                        {motorcycle ? <><h2 style={{ fontSize: 30, marginBottom: 12 }}>Service Inquiry</h2><p style={{ color: "#ccc", lineHeight: 1.7, marginBottom: 24 }}>Questions about your motorcycle, specialty services or multiple bikes? Tell us what you need.</p></> : <img
-                            src={contactus}
-                            alt="Appointment Icon"
-                            style={{ width: '150px', height: '150px' }}
-                        />}
-                        <div
-                            style={{
-                                padding: '20px',
-                                borderRadius: '5px',
-                                backgroundColor: '#1a1a1a',
-                            }}
-                        >
-                            <form ref={form} onSubmit={sendEmail}>
-                                {/* Row 1 */}
-                                <div
-                                    style={{
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '15px',
-                                        marginBottom: '15px',
-                                    }}
-                                >
-                                    <div
-                                        style={{
-                                            display: 'flex',
-                                            flexDirection: 'column',
-                                            alignItems: 'flex-start',
-                                            width: '100%',
-                                            gap: '10px',
-                                        }}
-                                    >
-                                        <label style={{ marginLeft: '5px' }}>Name</label>
-                                        <input
-                                            type="text"
-                                            name="from_name" required
-                                            style={{
-                                                width: '100%',
-                                                padding: '10px',
-                                                fontSize: '16px',
-                                                borderRadius: '5px',
-                                                boxSizing: 'border-box',
-                                                marginBottom: '10px',
-                                                backgroundColor: 'white',
-                                                color: 'black',
-                                            }}
-                                            placeholder="Name"
-                                        />
-                                    </div>
-                                    <div
-                                        style={{
-                                            display: 'flex',
-                                            flexDirection: 'column',
-                                            alignItems: 'flex-start',
-                                            width: '100%',
-                                            gap: '10px',
-                                        }}
-                                    >
-                                        <label style={{ marginLeft: '5px' }}>Email</label>
-                                        <input
-                                            type="email"
-                                            name="from_email" required
-                                            style={{
-                                                width: '100%',
-                                                padding: '10px',
-                                                fontSize: '16px',
-                                                borderRadius: '5px',
-                                                boxSizing: 'border-box',
-                                                marginBottom: '10px',
-                                                backgroundColor: 'white',
-                                                color: 'black',
-                                            }}
-                                            placeholder="Email"
-                                        />
-                                    </div>
-                                </div>
-                                {/* Row 2 */}
-                                <div
-                                    style={{
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '15px',
-                                        marginBottom: '15px',
-                                    }}
-                                >
-                                    <div
-                                        style={{
-                                            display: 'flex',
-                                            flexDirection: 'column',
-                                            alignItems: 'flex-start',
-                                            width: '100%',
-                                            gap: '10px',
-                                        }}
-                                    >
-                                        <label style={{ marginLeft: '5px' }}>Message</label>
-                                        <textarea
-                                            rows={3}
-                                            name="message" required
-                                            style={{
-                                                width: '100%',
-                                                padding: '10px',
-                                                fontSize: '16px',
-                                                borderRadius: '5px',
-                                                boxSizing: 'border-box',
-                                                marginBottom: '10px',
-                                                backgroundColor: 'white',
-                                                color: 'black',
-                                            }}
-                                            placeholder={motorcycle ? "Motorcycle year/model, location and your question" : "Message"}
-                                        />
-                                    </div>
-                                </div>
-                                <button
-                                    type="submit"
-                                    disabled={status === "sending"}
-                                    style={{
-                                        border: 'none',
-                                        padding: '10px 20px',
-                                        borderRadius: '5px',
-                                        fontSize: '16px',
-                                        cursor: 'pointer',
-                                        transition: 'background-color 0.3s ease',
-                                    }}
-                                >
-                                    {status === "sending" ? "Sending..." : motorcycle ? "Send Inquiry" : "Send"}
-                                </button>
-                                {status === 'success' && (
-                                    <div role="status" style={{ marginTop: 16, padding: 14, background: '#173b26', color: '#fff', border: '1px solid #6db98a', borderRadius: 4 }}>
-                                        Thank you! Your inquiry has been submitted successfully. We'll be in touch.
-                                    </div>
-                                )}
-                                {status === 'error' && (
-                                    <div role="alert" style={{ marginTop: 16, padding: 14, background: '#412020', color: '#fff', border: '1px solid #e39b9b', borderRadius: 4 }}>
-                                        Your inquiry could not be sent. Your information has been preserved. Please try again or call <a href="tel:+15202514949" style={{ color: '#fff', textDecoration: 'underline' }}>520-251-4949</a>.
-                                    </div>
-                                )}
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
+const primary = {
+  bgcolor: "#e9b45b", color: "#111", minHeight: 56, px: 4, borderRadius: 1,
+  fontWeight: 800, letterSpacing: 1, transition: "transform .2s, background-color .2s",
+  animation: "contactAttention 1.8s ease-in-out 3",
+  "@keyframes contactAttention": {
+    "0%, 100%": { boxShadow: "0 0 0 0 rgba(233,180,91,0)" },
+    "50%": { boxShadow: "0 0 0 6px rgba(233,180,91,.3)" },
+  },
+  "&:hover": { bgcolor: "#f4c97f", transform: "translateY(-2px)" },
+  "&:focus-visible": { outline: "3px solid #fff", outlineOffset: 4 },
+  "@media (prefers-reduced-motion: reduce)": { animation: "none", transition: "none", "&:hover": { transform: "none" } },
 };
+const secondary = {
+  color: "#fff", border: "1px solid #999", borderRadius: 1, minHeight: 48, px: 3,
+  fontWeight: 700, "&:hover": { bgcolor: "#303030", borderColor: "#fff" },
+  "&:focus-visible": { outline: "3px solid #fff", outlineOffset: 4 },
+};
+
+export const Contact = () => (
+  <Box id="contact" component="section" sx={{ bgcolor: "#111", color: "#fff", borderTop: "2px solid #e9b45b", px: 2.5, py: { xs: 6, md: 8 }, textAlign: "center", scrollMarginTop: "80px" }}>
+    <Box sx={{ maxWidth: 780, mx: "auto" }}>
+      <Typography sx={{ fontSize: 12, letterSpacing: 2.5, fontWeight: 700, color: "#ccc", mb: 1.5 }}>LET'S GET TO WORK</Typography>
+      <Typography component="h2" sx={{ fontSize: { xs: 30, md: 42 }, fontWeight: 750, lineHeight: 1.2, mb: 2 }}>Ready for your next detail?</Typography>
+      <Typography sx={{ fontSize: 16, color: "#ddd", lineHeight: 1.8, maxWidth: 590, mx: "auto", mb: 3 }}>Book your mobile detail online, or reach out directly if you have questions about your vehicle or need a custom quote.</Typography>
+      <Button href="https://calendly.com/down2the_detail/estimate" target="_blank" rel="noopener noreferrer" sx={primary}>Book Your Detail →</Button>
+      <Box sx={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 1.5, mt: 3 }}>
+        <Button href="tel:+15202514949" sx={secondary}>Call Us</Button>
+        <Button href="sms:+15202514949" sx={secondary}>Text Us</Button>
+      </Box>
+      <Typography sx={{ color: "#ddd", fontSize: 14, mt: 1.5 }}>520-251-4949</Typography>
+      <Typography sx={{ borderTop: "1px solid #444", mt: 3.5, pt: 2.5, color: "#bbb", fontSize: 13, lineHeight: 1.7 }}>Mobile appointments require access to water and electricity within 50 feet of the vehicle.</Typography>
+    </Box>
+  </Box>
+);

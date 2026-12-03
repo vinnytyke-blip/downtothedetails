@@ -1,72 +1,37 @@
-import { Typography, Box } from "@mui/material";
-import { portrait } from "../../assets";
-import { useMediaQuery } from "@mui/material";
+import { Box, Typography } from "@mui/material";
+import { FramedPhotoCarousel } from "./MainCarousel";
 
-const About = () => {
-  const isNonMobile = useMediaQuery("(min-width:1100px)");
-  return (
-    <div id='about'>
-      <Box
-        display={isNonMobile ? 'flex' : 'block'}
-        marginX='auto'
-        marginTop='50px'
-        alignItems='center'
-        width='100%'
-        height='100%'
-      >
-        <Box
-          width={isNonMobile ? '50%' : '100%'}
-          maxHeight='1000px'
-          overflow='hidden'
-        >
-          <img
-            src={portrait}
-            alt="satisfaction"
-            loading="lazy"
-            style={{ maxWidth: '100%', maxHeight: '100%' }}
-          />
-        </Box>
-        <Box width={isNonMobile ? '50%' : '100%'} alignItems='center' display='flex' padding={{ xs: '10px', md: '30px' }} >
-          <Box>
-            <Typography variant="h1" fontSize={['30px', '40px']}>Professional Mobile Auto Detailing in the Greater Phoenix Area</Typography>
-            <Typography paddingTop={'5px'} paddingBottom={'5px'} letterSpacing={'0.1em'}>A clean vehicle, a clean image, and a clean lifestyle.</Typography>
-            <Typography variant="h2" marginTop="20px" lineHeight='1.5' letterSpacing='0.1em'>
-              Our Mission:
-            </Typography>
-            <Typography
-              letterSpacing={'0.1em'}
-            >
-              We treat every client like family — delivering consistent, high-quality results with honesty, precision, and attention to detail every single time.
-            </Typography>
-            <Typography variant="h2" marginTop="20px" lineHeight='1.5' letterSpacing='0.1em'>
-              Who Are We:
-            </Typography>
-            <Typography
-              // variant="h4" sx={{ marginTop: '20px', lineHeight: '1.5', letterSpacing: '0.1em' }}
-              letterSpacing={'0.1em'}
-            >
-              Down to the Details LLC is a fully mobile detailing company serving Surprise, Phoenix, Scottsdale, Tempe, Mesa, Glendale, Chandler, and the surrounding areas. We bring professional, shop-level detailing directly to your home — no drop-offs, no waiting rooms.
-            </Typography>
-            <Typography
-              // variant="h4" sx={{ marginTop: '20px', lineHeight: '1.5', letterSpacing: '0.1em' }}
-              letterSpacing={'0.1em'}
-              marginTop={'20px'}
-            >
-              We specialize in comprehensive automotive detailing for motorcycles, luxury vehicles, daily drivers, work trucks, fleet vehicles, and more.
-            </Typography>
-            <Typography
-              // variant="h4" sx={{ marginTop: '20px', lineHeight: '1.5', letterSpacing: '0.1em' }}
-              letterSpacing={'0.1em'}
-              marginTop={'20px'}
-            >
-              At Down to the Details LLC, we don’t rush jobs — we focus on results. Our goal is simple: deliver a detail that makes you proud to drive your vehicle.
-              Owner-operated. Fully mobile. 75+ five-star reviews and counting. We come to you — access to water and electricity within 50 feet is required.
-            </Typography>
-          </Box>
+const photos = [
+  { src: require("../../assets/prophotos/IMG_0760.jpg"), alt: "Bright blue Chevrolet Camaro after detailing", caption: "Chevrolet Camaro", position: "center 67%" },
+  { src: require("../../assets/prophotos/mobile detail phoenix.webp"), alt: "Red sports car with a glossy detailed finish", caption: "Sports car detailing", position: "center 62%" },
+  { src: require("../../assets/prophotos/mobile detailing.webp"), alt: "White Porsche SUV after mobile detailing", caption: "SUV detailing", position: "center 60%" },
+  { src: require("../../assets/prophotos/full detail on nsx.webp"), alt: "White Acura NSX during a foam wash", caption: "Careful exterior cleaning", position: "center 65%" },
+];
+
+const About = () => (
+  <Box id="about" component="section" sx={{ bgcolor: "#f3f3f3", color: "#111", borderTop: "1px solid #ddd", scrollMarginTop: "80px" }}>
+    <Box sx={{ maxWidth: 1600, mx: "auto", px: { xs: "20px", md: "48px", lg: "64px" }, py: { xs: 6, md: 8 }, boxSizing: "border-box", display: "grid", gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.2fr) minmax(0, 0.8fr)" }, alignItems: "center", gap: { xs: 4, md: 6 } }}>
+      <FramedPhotoCarousel photos={photos} dark={false} />
+      <Box sx={{ minWidth: 0 }}>
+        <Typography sx={{ fontSize: 12, fontWeight: 700, letterSpacing: 2.5, color: "#444", mb: 2 }}>ABOUT DOWN TO THE DETAILS LLC</Typography>
+        <Typography component="h2" sx={{ fontSize: { xs: 30, sm: 38, md: 42 }, fontWeight: 750, lineHeight: 1.15, mb: 2.5 }}>
+          Quality over shortcuts.
+        </Typography>
+        <Typography sx={{ fontSize: 16, color: "#333", lineHeight: 1.8, mb: 2 }}>
+          We're an owner-operated mobile detailing business based in Tempe, Arizona, serving the surrounding Valley. From daily drivers to specialty vehicles and motorcycles, we bring professional detailing directly to your home or business.
+        </Typography>
+        <Typography sx={{ fontSize: 12, letterSpacing: 2, fontWeight: 750, color: "#333", mt: 3, mb: 1 }}>OUR MISSION</Typography>
+        <Typography sx={{ fontSize: 16, color: "#333", lineHeight: 1.8 }}>
+          Take the time to do the job right, treat every vehicle with care, and be honest about the work it needs. No shortcuts, just results you can be proud of.
+        </Typography>
+        <Box sx={{ mt: 3, pt: 2.5, borderTop: "1px solid #ccc", display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, minmax(0, 1fr))" }, gap: 2 }}>
+          {["Owner-operated", "Fully mobile", "Quality-focused"].map(label => (
+            <Typography key={label} sx={{ fontSize: 14, fontWeight: 700, display: "flex", gap: 1, alignItems: "center" }}><Box component="span" aria-hidden="true" sx={{ color: "#555" }}>✓</Box>{label}</Typography>
+          ))}
         </Box>
       </Box>
-    </div>
-  );
-}
+    </Box>
+  </Box>
+);
 
 export default About;

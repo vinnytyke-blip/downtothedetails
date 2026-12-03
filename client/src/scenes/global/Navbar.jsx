@@ -31,7 +31,7 @@ const navigation = [
     to: "/#automotive-detailing",
   },
   { title: "ABOUT", to: "/#about" },
-  { title: "CONTACT", to: "/#footer" },
+  { title: "CONTACT", to: "/#contact" },
 ];
 
 function Navbar() {

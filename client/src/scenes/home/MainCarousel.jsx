@@ -50,9 +50,30 @@ const attention = {
     "50%": { boxShadow: "0 0 0 6px rgba(233,180,91,.3)" },
   },
 };
-const MainCarousel = () => {
+export const FramedPhotoCarousel = ({ photos, dark = true, keyboardArrows = false }) => {
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [playing, setPlaying] = React.useState(true);
+  return (
+      <Box sx={{ minWidth: 0, width: "100%", maxWidth: 710, mx: "auto" }}>
+        <Box sx={{ p: "6px", boxSizing: "border-box", border: "1px solid #777", bgcolor: "#080808", boxShadow: "0 12px 30px rgba(0,0,0,.35)" }}>
+          <Carousel infiniteLoop showThumbs={false} showIndicators={true} showStatus={false} autoPlay={playing && !reducedMotion} interval={6000} renderArrowPrev={renderArrow("left")} renderArrowNext={renderArrow("right")} useKeyboardArrows={keyboardArrows} stopOnHover>
+            {photos.map((photo, index) => (
+              <Box key={index} sx={{ bgcolor: "#080808", pb: 3 }}>
+                <Box component="img" src={photo.src} alt={photo.alt} sx={{ display: "block", width: "100%", aspectRatio: { xs: "4 / 3", md: "5 / 4" }, height: "auto", maxHeight: { md: "min(560px, 68vh)" }, objectFit: "cover", objectPosition: photo.position || "center" }} />
+                <Typography sx={{ py: 1, color: "#ddd", fontSize: 12, letterSpacing: 1 }}>{photo.caption}</Typography>
+              </Box>
+            ))}
+          </Carousel>
+        </Box>
+        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mt: 1 }}>
+          <Typography sx={{ color: dark ? "#bbb" : "#555", fontSize: 11, letterSpacing: 1.5 }}>REAL WORK · REAL RESULTS</Typography>
+          {!reducedMotion && <Button onClick={() => setPlaying(!playing)} sx={{ color: dark ? gold : "#333", fontSize: 11 }}>{playing ? "Pause slideshow" : "Play slideshow"}</Button>}
+        </Box>
+      </Box>
+  );
+};
+
+const MainCarousel = () => {
   return (
   <Box id="top" component="section" sx={{ pt: "80px", bgcolor: "#111", color: "#fff" }}>
     <Box sx={{ width: "100%", maxWidth: 1600, boxSizing: "border-box", mx: "auto", px: { xs: "20px", md: "48px", lg: "64px" }, py: { xs: 4, md: 5 }, display: "grid", gridTemplateColumns: { xs: "1fr", md: "minmax(0, 0.8fr) minmax(0, 1.2fr)" }, alignItems: "center", gap: { xs: 4, md: 6 } }}>
@@ -86,22 +107,7 @@ const MainCarousel = () => {
           </Box>
         </Box>
       </Box>
-      <Box sx={{ minWidth: 0, width: "100%", maxWidth: 710, mx: "auto" }}>
-        <Box sx={{ p: "6px", boxSizing: "border-box", border: "1px solid #777", bgcolor: "#080808", boxShadow: "0 12px 30px rgba(0,0,0,.35)" }}>
-          <Carousel infiniteLoop showThumbs={false} showIndicators={true} showStatus={false} autoPlay={playing && !reducedMotion} interval={6000} renderArrowPrev={renderArrow("left")} renderArrowNext={renderArrow("right")} useKeyboardArrows stopOnHover>
-            {featuredPhotos.map((photo, index) => (
-              <Box key={index} sx={{ bgcolor: "#080808", pb: 3 }}>
-                <Box component="img" src={photo.src} alt={photo.alt} sx={{ display: "block", width: "100%", aspectRatio: { xs: "4 / 3", md: "5 / 4" }, height: "auto", maxHeight: { md: "min(560px, 68vh)" }, objectFit: "cover", objectPosition: "center" }} />
-                <Typography sx={{ py: 1, color: "#ddd", fontSize: 12, letterSpacing: 1 }}>{photo.caption}</Typography>
-              </Box>
-            ))}
-          </Carousel>
-        </Box>
-        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mt: 1 }}>
-          <Typography sx={{ color: "#bbb", fontSize: 11, letterSpacing: 1.5 }}>REAL WORK · REAL RESULTS</Typography>
-          {!reducedMotion && <Button onClick={() => setPlaying(!playing)} sx={{ color: gold, fontSize: 11 }}>{playing ? "Pause slideshow" : "Play slideshow"}</Button>}
-        </Box>
-      </Box>
+      <FramedPhotoCarousel photos={featuredPhotos} keyboardArrows />
     </Box>
   </Box>
   );
