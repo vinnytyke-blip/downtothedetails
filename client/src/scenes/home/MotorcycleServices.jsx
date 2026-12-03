@@ -211,18 +211,6 @@ const MotorcycleServices = () => {
             <Button href={bookingUrl} target="_blank" rel="noopener noreferrer" sx={bookingButton}>Book Your Detail</Button>
           </Box>
         </Box>
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, 1fr)" }, gap: 3, mt: 5 }}>
-          {[
-            ["/IMG_8013.jpeg", "Careful preparation"],
-            ["/IMG_8017.jpeg", "Thorough foam wash"],
-            ["/IMG_8015.jpeg", "Attention to the finish"],
-          ].map(([src, label]) => (
-            <Box key={src}>
-              <Box component="img" src={src} alt={label} loading="lazy" sx={{ width: "100%", height: { xs: 340, md: 360 }, objectFit: "cover", display: "block" }} />
-              <Typography sx={{ fontWeight: 600, mt: 2 }}>{label}</Typography>
-            </Box>
-          ))}
-        </Box>
       </Box>
 
       <Box sx={{ ...sectionStyle, backgroundColor: "#f5f5f5" }}>
