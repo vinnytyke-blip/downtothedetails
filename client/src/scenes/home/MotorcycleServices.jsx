@@ -229,15 +229,17 @@ const MotorcycleServices = () => {
         <Box sx={{ maxWidth: "1200px", mx: "auto" }}>
           <Typography component="h2" sx={{ textAlign: "center", fontSize: { xs: 28, md: 40 }, fontWeight: 700, mb: 2 }}>Our Detailing Process</Typography>
           <Typography sx={{ textAlign: "center", color: "#666", mb: 4 }}>From careful preparation to the finishing touches.</Typography>
-          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(3, minmax(0, 1fr))" }, gap: 3 }}>
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", md: "repeat(4, minmax(0, 1fr))" }, gap: { xs: 2, md: 3 } }}>
             {[
-              ["8089", "01 — Preparation"],
-              ["8119", "02 — Deep cleaning"],
-              ["8180", "03 — Finished result"],
-            ].map(([id, label]) => (
+              ["8092", "01 — Preparation", "Sensitive components carefully protected."],
+              ["8119", "02 — Deep cleaning", "Thorough foam wash and deep cleaning."],
+              ["8180", "03 — Engine finish", "S100 Engine Brightener restores a rich black appearance when appropriate."],
+              ["8191", "04 — Finished result", "Clean, protected and ready to ride."],
+            ].map(([id, label, description]) => (
               <Box key={id}>
                 <Box component="img" src={"/harley-" + id + ".webp"} alt={label + " of motorcycle detail"} loading="lazy" sx={{ width: "100%", aspectRatio: "4 / 5", objectFit: "cover", display: "block" }} />
                 <Typography sx={{ fontWeight: 600, mt: 2 }}>{label}</Typography>
+                <Typography sx={{ color: "#666", fontSize: 13, lineHeight: 1.6, mt: 0.75 }}>{description}</Typography>
               </Box>
             ))}
           </Box>
