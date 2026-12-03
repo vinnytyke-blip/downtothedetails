@@ -41,11 +41,24 @@ const exterior = [
 
 const vehicleTypes = ["Cars", "SUVs & Trucks", "Oversized Vehicles"];
 
-const ServiceCard = ({ title, description, prices, items, full }) => (
+const InclusionList = ({ title, items }) => (
+  <Box sx={{ minWidth: 0 }}>
+    <Typography component="h4" sx={{ fontWeight: 700, fontSize: 16, mb: 1.5, pb: 1, borderBottom: "1px solid #ddd" }}>{title}</Typography>
+    <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0 }}>
+      {items.map(item => (
+        <Box component="li" key={item} sx={{ display: "flex", alignItems: "flex-start", gap: 1.2, mb: 1, fontSize: 14, lineHeight: 1.6 }}>
+          <Box component="span" aria-hidden="true" sx={{ flexShrink: 0, fontWeight: 800 }}>✓</Box>{item}
+        </Box>
+      ))}
+    </Box>
+  </Box>
+);
+
+const ServiceCard = ({ title, description, prices, full }) => (
   <Box component="article" sx={{ display: "flex", flexDirection: "column", minWidth: 0, bgcolor: "#fff", border: "1px solid #d9d9d9", borderTop: full ? "4px solid #e9b45b" : "4px solid #111", boxShadow: "0 6px 20px rgba(0,0,0,.06)", p: { xs: 2.5, sm: 3.5 } }}>
     <Typography sx={{ fontSize: 12, letterSpacing: 1.8, fontWeight: 700, color: "#555", mb: 1 }}>{full ? "COMPLETE INTERIOR + EXTERIOR" : "INTERIOR ONLY"}</Typography>
     <Typography component="h3" sx={{ fontSize: { xs: 25, md: 29 }, fontWeight: 700, lineHeight: 1.2, mb: 1.5 }}>{title}</Typography>
-    <Typography sx={{ color: "#555", lineHeight: 1.7, mb: 3 }}>{description}</Typography>
+    <Typography sx={{ color: "#555", lineHeight: 1.7, mb: 3, minHeight: { lg: "3.4em" } }}>{description}</Typography>
     <Box sx={{ bgcolor: "#f5f5f5", px: { xs: 1.5, sm: 2 }, py: 1, mb: 3 }}>
       <Typography sx={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.5, color: "#555", pt: 1 }}>STARTING PRICES</Typography>
       {vehicleTypes.map((vehicle, i) => (
@@ -55,13 +68,9 @@ const ServiceCard = ({ title, description, prices, items, full }) => (
         </Box>
       ))}
     </Box>
-    <Typography sx={{ fontWeight: 700, mb: 1.5 }}>{full ? "Everything in the Interior Deep Clean, plus" : "What's included"}</Typography>
-    <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, mb: 3 }}>
-      {items.map(item => (
-        <Box component="li" key={item} sx={{ display: "flex", alignItems: "flex-start", gap: 1.2, mb: 1, fontSize: 14, lineHeight: 1.6 }}>
-          <Box component="span" aria-hidden="true" sx={{ flexShrink: 0, fontWeight: 800 }}>✓</Box>{item}
-        </Box>
-      ))}
+    <Box sx={{ display: "grid", gridTemplateColumns: full ? { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))" } : "1fr", gap: { xs: 2.5, md: 3 }, mb: 3 }}>
+      <InclusionList title="Interior Services" items={interior} />
+      {full && <InclusionList title="Exterior Services" items={exterior} />}
     </Box>
     <Button href={bookingUrl} target="_blank" rel="noopener noreferrer" sx={{ ...bookingStyle, mt: "auto", width: "100%" }}>{full ? "Book Signature Detail" : "Book Interior Detail"} <Box component="span" aria-hidden="true" sx={{ ml: 1.5, fontSize: 21 }}>→</Box></Button>
   </Box>
@@ -179,9 +188,9 @@ const Services = () => {
           </Box>
         </Box>
 
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(2, minmax(0, 1fr))" }, gap: 2.5 }}>
-          <ServiceCard full title="Signature Automotive Detail" description="A thorough interior and exterior detail designed to refresh and protect your vehicle." prices={["274.99", "349.99", "399.99"]} items={exterior} />
-          <ServiceCard title="Interior Deep Clean" description="A comprehensive interior cleaning targeting dirt, stains and accumulated buildup." prices={["224.99", "274.99", "324.99"]} items={interior} />
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", lg: "minmax(0, 1.8fr) minmax(0, 1fr)" }, gap: 2.5 }}>
+          <ServiceCard full title="Signature Automotive Detail" description="A thorough interior and exterior detail designed to refresh and protect your vehicle." prices={["249.99", "324.99", "374.99"]} />
+          <ServiceCard title="Interior Deep Clean" description="A comprehensive interior cleaning targeting dirt, stains and accumulated buildup." prices={["199.99", "249.99", "299.99"]} />
         </Box>
         <Typography sx={{ color: "#555", fontSize: 14, textAlign: "center", lineHeight: 1.7, mt: 3, maxWidth: 830, mx: "auto" }}>Starting rates apply to normally maintained vehicles. Final pricing depends on vehicle size and condition and is confirmed before work begins; restoration-level cleaning is quoted separately.</Typography>
 
