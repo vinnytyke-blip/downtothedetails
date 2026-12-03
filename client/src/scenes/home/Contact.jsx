@@ -4,7 +4,7 @@ import Lottie from 'react-lottie';
 import { lottieMessage } from '../../assets';
 import { contactus } from '../../assets';
 
-export const Contact = () => {
+export const Contact = ({ motorcycle = false }) => {
     const form = useRef();
     const [messageSent, setMessageSent] = useState(false);
 
@@ -64,14 +64,14 @@ export const Contact = () => {
                     />
                 </div>
             )}
-            <div style={{ maxWidth: '600px', margin: '0 auto' }}>
+            <div id={motorcycle ? "inquiry" : undefined} style={{ maxWidth: '600px', margin: '0 auto', scrollMarginTop: 90 }}>
                 <div style={{ marginBottom: '15px' }}>
                     <div style={{ textAlign: 'center' }}>
-                        <img
+                        {motorcycle ? <><h2 style={{ fontSize: 30, marginBottom: 12 }}>Service Inquiry</h2><p style={{ color: "#ccc", lineHeight: 1.7, marginBottom: 24 }}>Questions about your motorcycle, specialty services or multiple bikes? Tell us what you need.</p></> : <img
                             src={contactus}
                             alt="Appointment Icon"
                             style={{ width: '150px', height: '150px' }}
-                        />
+                        />}
                         <div
                             style={{
                                 padding: '20px',
@@ -79,7 +79,7 @@ export const Contact = () => {
                                 backgroundColor: '#1a1a1a',
                             }}
                         >
-                            <form ref={form} onSubmit={sendEmail} noValidate>
+                            <form ref={form} onSubmit={sendEmail}>
                                 {/* Row 1 */}
                                 <div
                                     style={{
@@ -101,7 +101,7 @@ export const Contact = () => {
                                         <label style={{ marginLeft: '5px' }}>Name</label>
                                         <input
                                             type="text"
-                                            name="from_name"
+                                            name="from_name" required
                                             style={{
                                                 width: '100%',
                                                 padding: '10px',
@@ -127,7 +127,7 @@ export const Contact = () => {
                                         <label style={{ marginLeft: '5px' }}>Email</label>
                                         <input
                                             type="email"
-                                            name="from_email"
+                                            name="from_email" required
                                             style={{
                                                 width: '100%',
                                                 padding: '10px',
@@ -163,7 +163,7 @@ export const Contact = () => {
                                         <label style={{ marginLeft: '5px' }}>Message</label>
                                         <textarea
                                             rows={3}
-                                            name="message"
+                                            name="message" required
                                             style={{
                                                 width: '100%',
                                                 padding: '10px',
@@ -174,7 +174,7 @@ export const Contact = () => {
                                                 backgroundColor: 'white',
                                                 color: 'black',
                                             }}
-                                            placeholder="Message"
+                                            placeholder={motorcycle ? "Motorcycle year/model, location and your question" : "Message"}
                                         />
                                     </div>
                                 </div>
@@ -189,7 +189,7 @@ export const Contact = () => {
                                         transition: 'background-color 0.3s ease',
                                     }}
                                 >
-                                    Send
+                                    {motorcycle ? "Send Inquiry" : "Send"}
                                 </button>
                             </form>
                         </div>
