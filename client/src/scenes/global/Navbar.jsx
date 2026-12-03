@@ -151,8 +151,9 @@ function Navbar() {
     >
       <Box
         sx={{
-          width: "92%",
-          maxWidth: "1500px",
+          width: "100%",
+          boxSizing: "border-box",
+          px: { xs: 2, md: 4 },
           mx: "auto",
           height: "80px",
           display: "flex",
@@ -171,15 +172,16 @@ function Navbar() {
               behavior: "smooth",
             });
           }}
-          sx={{ display: "flex" }}
+          sx={{ display: "flex", alignItems: "center", flexShrink: 0 }}
         >
           <img
             src={logo}
             alt="Down to the Details LLC"
             style={{
-              width: "150px",
-              height: "80px",
-              objectFit: "cover",
+              width: "144px",
+              height: "66px",
+              objectFit: "contain",
+              objectPosition: "left center",
             }}
           />
         </Box>
