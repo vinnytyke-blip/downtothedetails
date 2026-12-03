@@ -1,7 +1,7 @@
 import { Box, Typography, Button } from "@mui/material";
 import { Link } from "react-router-dom";
 import porschePhoto from "../../assets/prophotos/porsche.webp";
-import truckPhoto from "../../assets/prophotos/toyota-tundra.jpg.webp";
+import corvairPhoto from "../../assets/prophotos/Corvair mobile detail.webp";
 
 const bookingUrl = "https://calendly.com/down2the_detail/estimate";
 const bookingStyle = {
@@ -171,7 +171,7 @@ const Services = () => {
             <Typography sx={{ color: "#555", fontSize: { xs: 15, md: 17 }, lineHeight: 1.8, maxWidth: 510, mx: { xs: "auto", md: 0 } }}>Comprehensive interior and exterior detailing for cars, SUVs and trucks, delivered directly to your location.</Typography>
           </Box>
           <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1.5, minWidth: 0 }}>
-            {[[porschePhoto, "Detailed black Porsche"], [truckPhoto, "Detailed black Toyota Tundra"]].map(([src, alt]) => (
+            {[[porschePhoto, "Detailed black Porsche"], [corvairPhoto, "Classic Chevrolet Corvair during a foam hand wash"]].map(([src, alt]) => (
               <Box key={alt} sx={{ border: "1px solid #111", bgcolor: "#111", p: .75, boxShadow: "0 6px 16px rgba(0,0,0,.12)" }}>
                 <Box component="img" src={src} alt={alt} loading="lazy" sx={{ display: "block", width: "100%", aspectRatio: "5 / 4", objectFit: "cover", objectPosition: "center" }} />
               </Box>
