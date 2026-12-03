@@ -163,47 +163,37 @@ const MotorcycleServices = () => {
         ))}
       </Box>
 
-      {/* Protection Before Perfection */}
-      <Box
-        sx={{
-          ...sectionStyle,
-          backgroundColor: "#f5f5f5",
-          textAlign: "center",
-        }}
-      >
-        <Typography
-          component="h2"
-          sx={{
-            fontSize: { xs: "28px", md: "40px" },
-            fontWeight: 700,
-            mb: 3,
-          }}
-        >
-          Protection Before Perfection.
-        </Typography>
-
-        <Typography
-          sx={{
-            maxWidth: "750px",
-            mx: "auto",
-            lineHeight: 1.9,
-            fontSize: "16px",
-          }}
-        >
-          Motorcycles require a different approach than
-          traditional automotive detailing. From exposed
-          electrical components to intricate engine
-          cooling fins, every motorcycle requires careful
-          preparation and specialized attention.
-          We prioritize protecting sensitive components
-          before beginning our comprehensive detailing
-          process.
-        </Typography>
+      {/* Motorcycle-specific care */}
+      <Box sx={{ ...sectionStyle, backgroundColor: "#f5f5f5" }}>
+        <Box sx={{ maxWidth: "1200px", mx: "auto" }}>
+          <Typography sx={{ textAlign: "center", fontSize: 12, letterSpacing: 3, fontWeight: 600, color: "#555", mb: 1 }}>BUILT AROUND YOUR MOTORCYCLE</Typography>
+          <Typography component="h2" sx={{ textAlign: "center", fontSize: { xs: 28, md: 40 }, lineHeight: 1.2, fontWeight: 700, mb: 2 }}>Specialized Care for Every Ride.</Typography>
+          <Typography sx={{ textAlign: "center", maxWidth: 650, mx: "auto", color: "#555", lineHeight: 1.7, mb: 4 }}>Motorcycles deserve more than a standard wash. Our approach is designed around their exposed components and intricate finishes.</Typography>
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" }, gap: 2 }}>
+            {[
+              ["01", "Protect sensitive components", "Electrical connections and air intakes are carefully protected before washing."],
+              ["02", "Clean with precision", "Engine cooling fins, wheels and tight spaces receive specialized attention."],
+              ["03", "Preserve the finish", "Paint, chrome and engine surfaces receive care suited to their materials."],
+            ].map(([number, title, description]) => (
+              <Box key={number} sx={{ backgroundColor: "#fff", borderTop: "3px solid #111", p: { xs: 2.5, md: 3 } }}>
+                <Typography sx={{ color: "#777", fontSize: 13, fontWeight: 700, letterSpacing: 2, mb: 1 }}>{number}</Typography>
+                <Typography sx={{ fontSize: 18, fontWeight: 700, mb: 1 }}>{title}</Typography>
+                <Typography sx={{ color: "#555", fontSize: 14, lineHeight: 1.7 }}>{description}</Typography>
+              </Box>
+            ))}
+          </Box>
+        </Box>
       </Box>
 
       <Box sx={{ ...sectionStyle, maxWidth: "1200px", mx: "auto" }}>
         <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" }, alignItems: "center", gap: 5 }}>
-          <Box component="img" src={engineBeforeAfter} alt="Harley-Davidson engine before and after detailing" loading="lazy" sx={{ width: "100%", display: "block" }} />
+          <Box component="figure" sx={{ m: 0, p: 1, backgroundColor: "#111", border: "1px solid #111", boxShadow: "0 8px 24px rgba(0,0,0,0.12)" }}>
+            <Box component="img" src={engineBeforeAfter} alt="Harley-Davidson engine before and after detailing" loading="lazy" sx={{ width: "100%", display: "block" }} />
+            <Box component="figcaption" sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", textAlign: "center", color: "#fff", pt: 1 }}>
+              <Typography sx={{ fontSize: 12, letterSpacing: 2, fontWeight: 600 }}>BEFORE</Typography>
+              <Typography sx={{ fontSize: 12, letterSpacing: 2, fontWeight: 600 }}>AFTER</Typography>
+            </Box>
+          </Box>
           <Box>
             <Typography sx={{ letterSpacing: "3px", fontSize: 12, mb: 2 }}>REAL WORK. REAL RESULTS.</Typography>
             <Typography component="h2" sx={{ fontSize: { xs: 28, md: 40 }, fontWeight: 700, mb: 2 }}>The difference is in the details.</Typography>
