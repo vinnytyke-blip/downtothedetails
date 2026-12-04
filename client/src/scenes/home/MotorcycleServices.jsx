@@ -6,6 +6,12 @@ import engineBeforeAfter from "../../assets/herophotos/harley-before-after.webp"
 
 const bookingUrl = "https://calendly.com/down2the_detail/estimate";
 
+const trackBookingClick = () => {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "harley_booking_click");
+  }
+};
+
 const services = [
   "Pre-service inspection and preparation",
   "Sensitive electrical component protection",
@@ -162,8 +168,9 @@ const MotorcycleServices = () => {
 
         <Button
           href={bookingUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+onClick={trackBookingClick}
+target="_blank"
+rel="noopener noreferrer"
           sx={featuredBookingButton}
         >
           Book Your Detail <BookingArrow />
@@ -241,7 +248,7 @@ const MotorcycleServices = () => {
             <Typography sx={{ letterSpacing: "3px", fontSize: 12, mb: 2 }}>REAL WORK. REAL RESULTS.</Typography>
             <Typography component="h2" sx={{ fontSize: { xs: 28, md: 40 }, fontWeight: 700, mb: 2 }}>The difference is in the details.</Typography>
             <Typography sx={{ lineHeight: 1.9, mb: 3 }}>From intricate cooling fins to chrome and painted surfaces, our process focuses on the areas that make a motorcycle look its best.</Typography>
-            <Button href={bookingUrl} target="_blank" rel="noopener noreferrer" sx={bookingButton}>Book Your Detail <BookingArrow /></Button>
+           <Button href={bookingUrl} onClick={trackBookingClick} target="_blank" rel="noopener noreferrer" sx={bookingButton}>Book Your Detail <BookingArrow /></Button>
           </Box>
         </Box>
       </Box>
@@ -403,8 +410,9 @@ const MotorcycleServices = () => {
 
               <Button
                 href={bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+onClick={trackBookingClick}
+target="_blank"
+rel="noopener noreferrer"
                 sx={{ ...bookingButton, mt: 3 }}
               >
                 Book Now <BookingArrow />
@@ -608,8 +616,9 @@ const MotorcycleServices = () => {
 
         <Button
           href={bookingUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+onClick={trackBookingClick}
+target="_blank"
+rel="noopener noreferrer"
           sx={{ ...featuredBookingButton, borderColor: "#e9b45b" }}
         >
           Schedule Your Detail <BookingArrow />
