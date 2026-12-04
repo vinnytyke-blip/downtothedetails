@@ -1,0 +1,17 @@
+{
+  "/": {
+    "title": "Mobile Detailing in Tempe, AZ | Down to the Details",
+    "description": "Owner-operated mobile car and motorcycle detailing based in Tempe, AZ. Specialized Harley-Davidson care and complete automotive detailing across the Valley.",
+    "image": "/IMG_5789.PNG"
+  },
+  "/motorcycle-detailing": {
+    "title": "Mobile Harley-Davidson Detailing | Tempe & Phoenix, AZ",
+    "description": "Specialized mobile Harley-Davidson and motorcycle detailing in Tempe, Phoenix and Scottsdale. Signature details start at $249. Book your detail online.",
+    "image": "/harley-8191.webp"
+  },
+  "/automotive-detailing": {
+    "title": "Mobile Auto Detailing in Tempe, AZ | Down to the Details",
+    "description": "Mobile interior deep cleaning and full automotive detailing for cars, SUVs and trucks in Tempe and the Valley. Interior details start at $199.99.",
+    "image": "/IMG_5789.PNG"
+  }
+}

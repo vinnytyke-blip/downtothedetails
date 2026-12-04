@@ -16,12 +16,36 @@ import About from "./scenes/home/About";
 import NavBar from "./scenes/global/Navbar";
 import Footer from "./scenes/global/Footer";
 import { Contact } from "./scenes/home/Contact";
+import seo from "./seo.json";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
+
+const RouteMetadata = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const route = pathname.replace(/\/$/, "") || "/";
+    const page = seo[route];
+    if (!page) return;
+    const origin = "https://www.downtothedetailsllc.com";
+    const update = (selector, attribute, value) => {
+      document.head.querySelector(selector)?.setAttribute(attribute, value);
+    };
+    document.title = page.title;
+    update('meta[name="description"]', "content", page.description);
+    update('link[rel="canonical"]', "href", origin + route);
+    update('meta[property="og:title"]', "content", page.title);
+    update('meta[property="og:description"]', "content", page.description);
+    update('meta[property="og:url"]', "content", origin + route);
+    update('meta[property="og:image"]', "content", origin + page.image);
   }, [pathname]);
 
   return null;
@@ -43,17 +67,6 @@ const HomePage = () => {
 };
 
 const MotorcyclePage = () => {
-  useEffect(() => {
-    const previousTitle = document.title;
-
-    document.title =
-      "Mobile Harley-Davidson Detailing | Phoenix, Scottsdale & Tempe | DTTD";
-
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
-
   return (
     <Box
       sx={{
@@ -69,12 +82,6 @@ const MotorcyclePage = () => {
 };
 
 const AutomotivePage = () => {
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = "Mobile Automotive Detailing | Tempe, Phoenix & Scottsdale | DTTD";
-    return () => { document.title = previousTitle; };
-  }, []);
-
   return (
     <Box sx={{ paddingTop: "80px", backgroundColor: "#fff", minHeight: "100vh" }}>
       <AutomotiveServices />
@@ -91,6 +98,7 @@ function App() {
       <BrowserRouter>
         <NavBar />
         <ScrollToTop />
+        <RouteMetadata />
 
         <Routes>
           <Route path="/" element={<HomePage />} />

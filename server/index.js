@@ -4,6 +4,10 @@ const app = express();
 const cors = require('cors');
 const path = require('path');
 const compression = require('compression');
+const { serveSeoPage } = require('./seo');
+
+// Serve route-specific metadata in the initial HTML response.
+app.get(["/", "/motorcycle-detailing", "/automotive-detailing"], serveSeoPage);
 
 // serve up production assets
 app.use(express.static(path.join(__dirname, '..', 'client', 'build')));
