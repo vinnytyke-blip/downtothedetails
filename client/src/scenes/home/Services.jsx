@@ -118,15 +118,26 @@ const AutomotiveServices = () => {
         </Box>
         <Box sx={{ mt: { xs: 5, md: 6 }, textAlign: "center" }}>
           <Typography component="h2" sx={{ fontSize: { xs: 26, md: 32 }, fontWeight: 700, mb: 1 }}>Specialty Services</Typography>
-          <Typography sx={{ color: "#555", mb: 3 }}>Targeted services quoted according to your vehicle's needs.</Typography>
-          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", md: "repeat(4, minmax(0, 1fr))" }, gap: 1.5, mb: 3 }}>
-            {["Paint Correction", "Ceramic Coating", "Engine Bay Detailing", "Headlight Restoration"].map(name => (
-              <Box key={name} sx={{ p: { xs: 2, md: 3 }, border: "1px solid #ddd", display: "flex", flexDirection: "column", justifyContent: "center", minHeight: 105 }}>
-                <Typography sx={{ fontWeight: 700, fontSize: { xs: 14, md: 16 } }}>{name}</Typography>
-                <Typography sx={{ fontSize: 13, color: "#555", mt: .75 }}>Custom quote</Typography>
+          <Typography sx={{ color: "#555", mb: 3 }}>Targeted services tailored to your vehicle's needs.</Typography>
+          <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))" }, gap: 2, mb: 2 }}>
+            {[
+              { name: "Paint Correction" },
+              { name: "Ceramic Coating" },
+              { name: "Engine Bay Detailing", price: "$59.99", description: "Removal of accumulated dirt, grease and grime to restore a clean, refreshed appearance." },
+              { name: "Headlight Restoration", price: "$79.99", unit: " · Per pair", description: "Removal of exterior oxidation and haze to improve headlight clarity and appearance.", note: "Results vary by lens condition. Exterior restoration cannot correct internal condensation, internal discoloration, cracking or other internal damage." },
+            ].map(({ name, price, unit, description, note }) => (
+              <Box key={name} sx={{ p: { xs: 2.5, md: 3 }, border: "1px solid #ddd", display: "flex", flexDirection: "column", alignItems: "center", minHeight: 105 }}>
+                <Typography sx={{ fontWeight: 700, fontSize: 18 }}>{name}</Typography>
+                {price ? <>
+                  <Typography sx={{ fontSize: 13, color: "#555", mt: 1 }}>Starting at{unit}</Typography>
+                  <Typography sx={{ fontSize: 28, fontWeight: 800, mb: 1 }}>{price}</Typography>
+                  <Typography sx={{ fontSize: 14, lineHeight: 1.7, color: "#444" }}>{description}</Typography>
+                  {note && <Typography sx={{ fontSize: 13, lineHeight: 1.6, color: "#555", mt: 1.5 }}>{note}</Typography>}
+                </> : <Typography sx={{ fontSize: 14, color: "#555", mt: .75 }}>Custom quote</Typography>}
               </Box>
             ))}
           </Box>
+          <Typography sx={{ fontSize: 14, lineHeight: 1.7, color: "#555", mb: 3, maxWidth: 760, mx: "auto" }}>Final pricing varies depending on condition and the extent of work required. Pricing is confirmed before service begins.</Typography>
           <Button href="sms:+15202514949" sx={{ border: "1px solid #111", color: "#111", px: 3, py: 1.5, borderRadius: 1, fontWeight: 700, "&:hover": { bgcolor: "#111", color: "#fff" } }}>Text Us for a Quote →</Button>
           <Typography sx={{ mt: 2, color: "#555", fontSize: 13 }}>Mobile detailing requires access to water and power; ceramic coating requires a suitable sheltered space for curing.</Typography>
         </Box>
