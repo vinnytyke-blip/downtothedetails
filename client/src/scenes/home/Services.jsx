@@ -94,9 +94,9 @@ const AutomotiveServices = () => {
           </Box>
         </Box>
 
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", lg: "minmax(0, 1.8fr) minmax(0, 1fr)" }, gap: 2.5 }}>
-          <ServiceCard full title="Signature Automotive Detail" description="A thorough interior and exterior detail designed to refresh and protect your vehicle." prices={["249.99", "324.99", "374.99"]} />
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", lg: "minmax(0, 1fr) minmax(0, 1.8fr)" }, gap: 2.5 }}>
           <ServiceCard title="Interior Deep Clean" description="A comprehensive interior cleaning targeting dirt, stains and accumulated buildup." prices={["199.99", "249.99", "299.99"]} />
+          <ServiceCard full title="Signature Automotive Detail" description="A thorough interior and exterior detail designed to refresh and protect your vehicle." prices={["249.99", "324.99", "374.99"]} />
         </Box>
         <Typography sx={{ color: "#555", fontSize: 14, textAlign: "center", lineHeight: 1.7, mt: 3, maxWidth: 830, mx: "auto" }}>Starting rates apply to normally maintained vehicles. Final pricing depends on vehicle size and condition and is confirmed before work begins; restoration-level cleaning is quoted separately.</Typography>
 

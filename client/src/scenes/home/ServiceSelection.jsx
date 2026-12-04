@@ -48,7 +48,7 @@ const ServiceSelection = () => (
               <Typography component="h3" sx={{ fontSize: { xs: 26, md: 32 }, fontWeight: 750, lineHeight: 1.2, mb: 1.5 }}>{service.title}</Typography>
               <Typography sx={{ fontSize: 16, lineHeight: 1.65, color: "#444", mb: 2.5, flex: 1 }}>{service.description}</Typography>
               <Box sx={{ display: "flex", alignItems: "baseline", gap: 1, mb: 2.5 }}>
-                <Typography sx={{ color: "#555", fontSize: 13 }}>Starting at</Typography>
+                <Typography sx={{ color: "#555", fontSize: 13 }}>{service.id ? "Interior detailing from" : "Starting at"}</Typography>
                 <Typography sx={{ fontSize: 26, fontWeight: 800 }}>{service.price}</Typography>
               </Box>
               <Button component={Link} to={service.path} sx={{ width: "100%", minHeight: 54, bgcolor: "#e9b45b", color: "#111", fontWeight: 800, fontSize: 14, letterSpacing: ".5px", px: 2, borderRadius: 1, boxShadow: "0 3px 0 #111", justifyContent: "space-between", transition: "transform .18s, background-color .18s", "&:hover": { bgcolor: "#f4c97f", transform: "translateY(-2px)" }, "&:focus-visible": { outline: "3px solid #111", outlineOffset: 4 }, "@media (prefers-reduced-motion: reduce)": { transition: "none", "&:hover": { transform: "none" } } }}>
